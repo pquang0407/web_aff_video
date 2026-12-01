@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261201222643": {
+      "id": "tho_gau_3d_20261201222643",
+      "title": "[3D Thỏ & Gấu] Câu chuyện cuối năm",
+      "duration": "00:46",
+      "views": "163.5K",
+      "likes": "21.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261201222643.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201222643_poster.jpg",
+      "description": "Lắng đọng cùng câu chuyện cuối năm đầy cảm xúc qua truyện ngắn Tiếng chim trong bão. #CauChuyenCuoiNam #TruyenNgan #DoiSong #DocSachMoi",
+      "relatedProducts": [
+        {
+          "title": "Sách truyện ngắn hay",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/xlkAO1"
+        },
+        {
+          "title": "Tiểu thuyết đời sống",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/ceJutO"
+        },
+        {
+          "title": "Quà tặng cuối năm",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/cBCo9G"
+        }
+      ]
+    },
     "tho_gau_3d_20261201215735": {
       "id": "tho_gau_3d_20261201215735",
       "title": "[3D Thỏ & Gấu] Món quà Tết của Sư cô",
@@ -1143,36 +1178,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Món quà Tết của Sư cô",
+      "title": "[3D Thỏ & Gấu] Câu chuyện cuối năm",
       "duration": "00:46",
-      "views": "300.5K",
-      "likes": "25.8K",
+      "views": "163.5K",
+      "likes": "21.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261201215735.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261201215735_poster.jpg",
-      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá câu chuyện đầy cảm xúc qua truyện ngắn Tiếng chim trong bão với món quà Tết bất ngờ từ Sư cô. #ThoDoGauBeo #MonQuaTet #TruyenNgan #DocTruyenCungBan",
+      "videoUrl": "videos/tho_gau_3d_20261201222643.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201222643_poster.jpg",
+      "description": "Lắng đọng cùng câu chuyện cuối năm đầy cảm xúc qua truyện ngắn Tiếng chim trong bão. #CauChuyenCuoiNam #TruyenNgan #DoiSong #DocSachMoi",
       "relatedProducts": [
         {
-          "title": "Sách truyện ngắn",
+          "title": "Sách truyện ngắn hay",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/NtcpJb"
+          "url": "https://shp.tho-hoantien.com/xlkAO1"
         },
         {
-          "title": "Quà Tết ý nghĩa",
-          "tag": "Ưu đãi Shopee",
-          "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/TrGUaq"
-        },
-        {
-          "title": "Truyện hay cuối tuần",
+          "title": "Tiểu thuyết đời sống",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/WUmkYR"
+          "url": "https://shp.tho-hoantien.com/ceJutO"
+        },
+        {
+          "title": "Quà tặng cuối năm",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/cBCo9G"
         }
       ]
     }
