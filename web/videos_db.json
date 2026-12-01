@@ -22,6 +22,41 @@
     ]
   },
   "videos": {
+    "tho_gau_3d_20261201160006": {
+      "id": "tho_gau_3d_20261201160006",
+      "title": "[3D Thỏ & Gấu] The Art of",
+      "duration": "00:46",
+      "views": "242.5K",
+      "likes": "16.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261201160006.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201160006_poster.jpg",
+      "description": "Khám phá cuốn sách nghệ thuật The Art of Hàng xóm của tôi Totoro, hé lộ hậu trường đỉnh cao của Studio Ghibli. #TheArtOfTotoro #StudioGhibli #SachHay #HoatHinhNhatBao",
+      "relatedProducts": [
+        {
+          "title": "Sách The Art of Totoro",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/4N3Z0i"
+        },
+        {
+          "title": "Manga Artbook Studio Ghibli",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/usa1vb"
+        },
+        {
+          "title": "Truyện tranh artbook Ghibli",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/O95fYX"
+        }
+      ]
+    },
     "tho_gau_3d_20261119181412": {
       "id": "tho_gau_3d_20261119181412",
       "title": "[3D Thỏ & Gấu] Vô địch Olympic Marathon Peres Jepchirchir bị treo giò 3 năm",
@@ -684,15 +719,38 @@
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Vô địch Olympic Marathon Peres Jepchirchir bị treo giò 3 năm",
+      "title": "[3D Thỏ & Gấu] The Art of",
       "duration": "00:46",
-      "views": "270.5K",
-      "likes": "18.8K",
+      "views": "242.5K",
+      "likes": "16.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261119181412.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261119181412_poster.jpg",
-      "description": "Cú sốc lớn tại đường chạy marathon thế giới! Vô địch Olympic Peres Jepchirchir vừa nhận án treo giò 3 năm vì chất cấm. Liệu sự thật đằng sau những đường chạy thần tốc này là gì? Cùng Thỏ và Gấu tìm hiểu ngay! #Doping #Marathon #TinTucTheThao #ThoVaGau"
+      "videoUrl": "videos/tho_gau_3d_20261201160006.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201160006_poster.jpg",
+      "description": "Khám phá cuốn sách nghệ thuật The Art of Hàng xóm của tôi Totoro, hé lộ hậu trường đỉnh cao của Studio Ghibli. #TheArtOfTotoro #StudioGhibli #SachHay #HoatHinhNhatBao",
+      "relatedProducts": [
+        {
+          "title": "Sách The Art of Totoro",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/4N3Z0i"
+        },
+        {
+          "title": "Manga Artbook Studio Ghibli",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/usa1vb"
+        },
+        {
+          "title": "Truyện tranh artbook Ghibli",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/O95fYX"
+        }
+      ]
     }
   },
   "deals": [
