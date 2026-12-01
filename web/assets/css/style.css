@@ -1599,8 +1599,8 @@ body {
 
 .promo-modal-close {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 2px;
+  right: 2px;
   z-index: 2;
   width: 15px;
   height: 15px;
