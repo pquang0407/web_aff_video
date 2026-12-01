@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 
 import config
 import fb_service
+import honghot_service
 import poster
 import scheduler_daemon
 import tiktok_service
@@ -159,7 +160,11 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
             import honghot24h_importer
             db = honghot24h_importer.load_posts_db()
             posts_list = list((db.get("posts") or {}).values())
-            self._send_json({"ok": True, "posts": posts_list})
+            self._send_json({
+                "ok": True,
+                "posts": posts_list,
+                "config": honghot_service.get_honghot_config(),
+            })
             return
 
         if path.startswith("/api/honghot/media/"):
@@ -398,6 +403,27 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
                 })
                 return
 
+            if path == "/api/honghot/config":
+                saved = honghot_service.save_honghot_config(payload)
+                self._send_json({"ok": True, "config": saved})
+                return
+
+            if path == "/api/honghot/post-batch":
+                import sys
+                auto_dir = Path(__file__).resolve().parent.parent
+                if str(auto_dir) not in sys.path:
+                    sys.path.insert(0, str(auto_dir))
+                import honghot24h_importer
+                batch_res = honghot_service.post_batch_distinct_to_selected_pages()
+                db = honghot24h_importer.load_posts_db()
+                self._send_json({
+                    "ok": bool(batch_res.get("ok")),
+                    "batch": batch_res,
+                    "posts": list((db.get("posts") or {}).values()),
+                    "config": honghot_service.get_honghot_config(),
+                })
+                return
+
             if path == "/api/honghot/post-fb":
                 import sys
                 auto_dir = Path(__file__).resolve().parent.parent
@@ -406,29 +432,17 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
                 import honghot24h_importer
                 post_id = (payload.get("post_id") or "").strip()
                 page_id = (payload.get("page_id") or "").strip() or None
-                cmt_tpl = (payload.get("comment_template") or "Xem trọn vẹn đoạn clip tại đây: {url}").strip()
-                db = honghot24h_importer.load_posts_db()
-                post = (db.get("posts") or {}).get(post_id)
-                if not post:
-                    self._send_json({"ok": False, "error": "Không tìm thấy bài viết Hóng Hớt 24H!"}, 404)
-                    return
-                poster_path = config.BASE_DIR / "web" / "honghot24h" / "media" / f"{post_id}_poster.jpg"
-                web_url = f"https://tho-news.com/honghot24h/?p={post_id}"
-                fb_res = fb_service.publish_photo_with_auto_comment(
-                    photo_path=poster_path,
-                    caption=post.get("title", ""),
-                    comment_text=cmt_tpl.replace("{url}", web_url),
+                fb_res = honghot_service.post_single_honghot_to_fb(
+                    post_id=post_id,
                     page_id=page_id,
+                    allow_duplicate=False,
                 )
-                if fb_res.get("ok"):
-                    post["posted_fb"] = True
-                    post["fb_page_name"] = fb_res.get("page_name", "")
-                    post["fb_post_url"] = fb_res.get("post_url", "")
-                    honghot24h_importer.save_posts_db_and_js(db)
+                db = honghot24h_importer.load_posts_db()
                 self._send_json({
                     "ok": bool(fb_res.get("ok")),
                     "result": fb_res,
                     "posts": list((db.get("posts") or {}).values()),
+                    "config": honghot_service.get_honghot_config(),
                 })
                 return
 

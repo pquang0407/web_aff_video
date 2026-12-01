@@ -325,15 +325,33 @@
 
       <section class="card">
         <div class="card-title">
-          <span>🔵 2. CÀI ĐẶT ĐĂNG FANPAGE RIÊNG CHO HÓNG HỚT 24H</span>
+          <span>🔵 2. CHỌN NHIỀU FANPAGE & LỊCH TỰ ĐỘNG HÓNG HỚT 24H</span>
+          <span style="font-size:11px; color:var(--green)">0% trùng bài</span>
         </div>
-        <label>Chọn Fanpage Facebook dùng để đăng ảnh Hóng Hớt 24H:</label>
-        <select id="hhFbPageSelect">
-          <option value="">-- Dùng Page mặc định --</option>
+        <div class="note-box">
+          Tích chọn <strong>nhiều Fanpage</strong> bên dưới: mỗi lượt đăng, hệ thống tự bốc <strong>N bài khác nhau</strong> gửi cho N Page (mỗi Page 1 bài độc quyền), tự động thả bình luận đúng link <code>tho-news.com/honghot24h/?p=&lt;id&gt;</code>!
+        </div>
+
+        <label>Tích chọn các Fanpage chạy luồng Hóng Hớt 24H:</label>
+        <div class="page-list" id="hhPageListContainer">
+          <!-- Render danh sách checkbox nhiều Fanpage -->
+        </div>
+
+        <label>Tự động đăng Hóng Hớt 24H theo khung giờ vàng:</label>
+        <select id="hhAutoEnabled">
+          <option value="false">⚪ TẮT — Chỉ đăng khi bấm tay</option>
+          <option value="true">🟢 BẬT — Tự động bắn N bài khác nhau cho N Page đúng khung giờ</option>
         </select>
 
-        <label>Mẫu bình luận tự động thả link dưới ảnh ({url} = link /honghot24h/?p=...):</label>
+        <label>Khung giờ vàng riêng cho Hóng Hớt 24H (cách nhau dấu phẩy):</label>
+        <input type="text" id="hhTimeSlots" value="08:30, 12:00, 18:00, 21:00" placeholder="08:30, 12:00, 18:00, 21:00">
+
+        <label>Mẫu bình luận tự động thả link dưới ảnh ({url} = link đúng ID video):</label>
         <input type="text" id="hhCommentTpl" value="Xem trọn vẹn đoạn clip tại đây: {url}">
+
+        <button class="btn btn-blue" style="width:100%; margin-top:12px;" onclick="saveHongHotConfig()">
+          💾 Lưu Cấu Hình Nhiều Page & Lịch Hóng Hớt 24H
+        </button>
       </section>
     </div>
 
@@ -341,7 +359,10 @@
       <section class="card">
         <div class="card-title">
           <span>🎬 KHO BÀI VIẾT RIÊNG: HÓNG HỚT 24H (<span id="hhCountBadge">0</span>)</span>
-          <button class="btn btn-surface" style="padding:6px 12px; font-size:12px;" onclick="loadHongHotList()">🔄 Tải lại</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-green" id="btnHhBatchPost" style="padding:6px 12px; font-size:12px;" onclick="postHongHotBatch()">🚀 Đăng Đồng Loạt Cho Các Page Đã Chọn</button>
+            <button class="btn btn-surface" style="padding:6px 12px; font-size:12px;" onclick="loadHongHotList()">🔄 Tải lại</button>
+          </div>
         </div>
         <div id="hhPostsContainer" style="min-height:120px;">
           <p style="color:var(--muted); font-size:13px;">Đang tải danh sách bài viết Hóng Hớt 24H...</p>
@@ -1120,9 +1141,10 @@
     }
 
     // =========================================================================
-    // LUỒNG RIÊNG: HÓNG HỚT 24H (/honghot24h) — TÁCH BIỆT 100% VỚI THỎ & GẤU
+    // LUỒNG RIÊNG: HÓNG HỚT 24H (/honghot24h) — NHIỀU PAGE, 0% TRÙNG BÀI
     // =========================================================================
     let HH_POSTS = [];
+    let HH_CONFIG = { selected_page_ids: [], auto_enabled: false, daily_time_slots: ["08:30", "12:00", "18:00", "21:00"], comment_template: "Xem trọn vẹn đoạn clip tại đây: {url}" };
 
     function switchAdminPipeline(mode) {
       const rbView = document.getElementById("rabbitPipelineView");
@@ -1134,7 +1156,6 @@
         hhView.style.display = "grid";
         rbBtn.classList.remove("active");
         hhBtn.classList.add("active");
-        syncHongHotPageDropdown();
         loadHongHotList();
       } else {
         rbView.style.display = "grid";
@@ -1144,14 +1165,63 @@
       }
     }
 
-    function syncHongHotPageDropdown() {
-      const sel = document.getElementById("hhFbPageSelect");
-      if (!sel) return;
+    function renderHongHotPages() {
+      const box = document.getElementById("hhPageListContainer");
+      if (!box) return;
       const pages = (STATE.fb_pages && STATE.fb_pages.pages) ? STATE.fb_pages.pages : [];
-      const curVal = sel.value;
-      sel.innerHTML = '<option value="">-- Chọn Fanpage đăng Hóng Hớt 24H --</option>' +
-        pages.map(p => `<option value="${p.id}">${p.name} (${p.id})</option>`).join("");
-      if (curVal) sel.value = curVal;
+      const selectedSet = new Set(HH_CONFIG.selected_page_ids || []);
+      if (!pages.length) {
+        box.innerHTML = '<div style="font-size:12px; color:var(--muted);">Chưa có Fanpage nào — hãy kết nối Token Fanpage ở Tab 1 trước.</div>';
+        return;
+      }
+      box.innerHTML = pages.map(p => {
+        const checked = selectedSet.has(p.id);
+        return `
+          <div class="page-item ${checked ? "active" : ""}" onclick="toggleHongHotPage('${p.id}')" style="cursor:pointer;">
+            <div>
+              <div style="font-weight:700; font-size:13px;">${checked ? "☑️" : "⬜"} ${p.name}</div>
+              <div style="font-size:11px; color:var(--muted);">ID: ${p.id}</div>
+            </div>
+            <span class="badge ${checked ? "badge-posted" : "badge-ready"}">${checked ? "Đang chọn" : "Bỏ qua"}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleHongHotPage(pageId) {
+      const cur = new Set(HH_CONFIG.selected_page_ids || []);
+      if (cur.has(pageId)) cur.delete(pageId);
+      else cur.add(pageId);
+      HH_CONFIG.selected_page_ids = Array.from(cur);
+      renderHongHotPages();
+      saveHongHotConfig(true);
+    }
+
+    async function saveHongHotConfig(silent = false) {
+      const autoEnabled = document.getElementById("hhAutoEnabled")?.value === "true";
+      const slotsRaw = document.getElementById("hhTimeSlots")?.value || "08:30, 12:00, 18:00, 21:00";
+      const dailySlots = slotsRaw.split(",").map(s => s.trim()).filter(Boolean);
+      const cmtTpl = (document.getElementById("hhCommentTpl")?.value || "Xem trọn vẹn đoạn clip tại đây: {url}").trim();
+      try {
+        const res = await fetch("/api/honghot/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            selected_page_ids: HH_CONFIG.selected_page_ids || [],
+            auto_enabled: autoEnabled,
+            daily_time_slots: dailySlots,
+            comment_template: cmtTpl
+          })
+        });
+        const data = await res.json();
+        if (data.ok && data.config) {
+          HH_CONFIG = data.config;
+          renderHongHotPages();
+          if (!silent) alert(`✅ Đã lưu cấu hình Hóng Hớt 24H (${(HH_CONFIG.selected_page_ids || []).length} Fanpage, Auto=${HH_CONFIG.auto_enabled ? "BẬT" : "TẮT"})!`);
+        }
+      } catch (e) {
+        if (!silent) alert("Lỗi lưu cấu hình: " + e.message);
+      }
     }
 
     function renderHongHotPosts() {
@@ -1169,6 +1239,9 @@
         const statusBadge = p.posted_fb
           ? `<span class="badge badge-posted">✓ Đã đăng FB (${p.fb_page_name || "Page"})</span>`
           : `<span class="badge badge-ready">Chưa đăng FB</span>`;
+        const postBtnHtml = p.posted_fb
+          ? ''
+          : `<button class="btn btn-blue" style="padding:5px 10px; font-size:11px;" onclick="postHongHotToFb('${p.id}')">📸 Đăng Xoay Vòng 1 Page</button>`;
         return `
           <div class="hh-item">
             <img class="hh-thumb" src="${thumbUrl}" alt="" onerror="this.style.opacity=0.25">
@@ -1179,7 +1252,7 @@
               </div>
               <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                 ${statusBadge}
-                <button class="btn btn-blue" style="padding:5px 10px; font-size:11px;" onclick="postHongHotToFb('${p.id}')">📸 Đăng Ảnh + Cmt Link FB</button>
+                ${postBtnHtml}
                 <button class="btn btn-surface" style="padding:5px 10px; font-size:11px; color:#ff6b81;" onclick="deleteHongHotPost('${p.id}')">🗑️ Xóa</button>
               </div>
             </div>
@@ -1194,10 +1267,49 @@
         const data = await res.json();
         if (data.ok) {
           HH_POSTS = data.posts || [];
+          if (data.config) {
+            HH_CONFIG = data.config;
+            const autoSel = document.getElementById("hhAutoEnabled");
+            const slotsIn = document.getElementById("hhTimeSlots");
+            const cmtIn = document.getElementById("hhCommentTpl");
+            if (autoSel) autoSel.value = HH_CONFIG.auto_enabled ? "true" : "false";
+            if (slotsIn) slotsIn.value = (HH_CONFIG.daily_time_slots || []).join(", ");
+            if (cmtIn && HH_CONFIG.comment_template) cmtIn.value = HH_CONFIG.comment_template;
+          }
+          renderHongHotPages();
           renderHongHotPosts();
         }
       } catch (e) {
         console.error("Lỗi tải danh sách Hóng Hớt 24H:", e);
+      }
+    }
+
+    async function postHongHotBatch() {
+      const selCount = (HH_CONFIG.selected_page_ids || []).length;
+      if (selCount === 0) {
+        alert("Hãy tích chọn ít nhất 1 Fanpage ở cột bên trái trước khi đăng đồng loạt!");
+        return;
+      }
+      if (!confirm(`Đăng đồng loạt tối đa ${selCount} bài KHÁC NHAU cho ${selCount} Fanpage đã chọn (mỗi Page 1 bài riêng, tự chèn đúng link ID video)?`)) return;
+      const btn = document.getElementById("btnHhBatchPost");
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang đăng đồng loạt...";
+      try {
+        const res = await fetch("/api/honghot/post-batch", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        const data = await res.json();
+        if (data.posts) HH_POSTS = data.posts;
+        if (data.config) HH_CONFIG = data.config;
+        renderHongHotPosts();
+        if (data.ok) {
+          alert(`✅ Đã đăng thành công ${data.batch?.posted_count || 0} bài KHÁC NHAU cho các Fanpage đã chọn (0% trùng bài)!`);
+        } else {
+          alert("⚠️ " + (data.batch?.error || data.error || "Không thể đăng đồng loạt"));
+        }
+      } catch (e) {
+        alert("Lỗi kết nối: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Đăng Đồng Loạt Cho Các Page Đã Chọn";
       }
     }
 
@@ -1236,20 +1348,18 @@
     }
 
     async function postHongHotToFb(postId) {
-      const pageId = (document.getElementById("hhFbPageSelect").value || "").trim();
-      const cmtTpl = (document.getElementById("hhCommentTpl").value || "").trim();
-      if (!confirm("Đăng ảnh đã che mờ lên Fanpage Facebook và tự động bình luận link /honghot24h/?p=" + postId + "?")) return;
+      if (!confirm("Đăng ảnh đã che mờ lên Fanpage xoay vòng kế tiếp và tự động bình luận đúng link /honghot24h/?p=" + postId + "?")) return;
       try {
         const res = await fetch("/api/honghot/post-fb", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ post_id: postId, page_id: pageId, comment_template: cmtTpl })
+          body: JSON.stringify({ post_id: postId })
         });
         const data = await res.json();
         if (data.ok) {
           HH_POSTS = data.posts || HH_POSTS;
           renderHongHotPosts();
-          alert("✅ Đã đăng ảnh + thả comment link thành công lên " + (data.result?.page_name || "Fanpage") + "!");
+          alert("✅ Đã đăng ảnh + thả comment đúng link ID thành công lên " + (data.result?.page_name || "Fanpage") + "!");
         } else {
           alert("⚠️ Lỗi đăng FB: " + (data.result?.error || data.error || "Không rõ"));
         }

@@ -16,6 +16,7 @@ from typing import Any, Dict, Optional
 
 import config
 import fb_service
+import honghot_service
 import poster
 
 logger = logging.getLogger("SchedulerDaemon")
@@ -140,6 +141,7 @@ def start_background_scheduler_thread() -> threading.Thread:
         while True:
             try:
                 check_and_run_due_posts()
+                honghot_service.check_and_run_due_honghot_posts()
             except Exception as e:
                 logger.error(f"Lỗi trong tiến trình Auto-Scheduler: {e}")
             time.sleep(20)
