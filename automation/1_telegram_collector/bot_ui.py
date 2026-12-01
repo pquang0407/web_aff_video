@@ -69,6 +69,19 @@ def build_main_dashboard_keyboard() -> InlineKeyboardMarkup:
         ])
 
     keyboard.extend([
+        # Hàng 2B: Luồng Riêng Hóng Hớt 24H (/honghot24h)
+        [
+            InlineKeyboardButton(
+                "📥 KÉO CLIP HÓNG HỚT 24H",
+                callback_data="cmd_hh_import_now",
+                style="success"
+            ),
+            InlineKeyboardButton(
+                "📰 KHO HÓNG HỚT 24H",
+                callback_data="cmd_hh_dashboard",
+                style="primary"
+            )
+        ],
         # Hàng 3: Hàng đợi Social Teasers (Màu Xanh Lá Success rực rỡ)
         [
             InlineKeyboardButton(

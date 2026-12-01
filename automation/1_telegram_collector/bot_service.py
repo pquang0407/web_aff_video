@@ -107,6 +107,33 @@ async def handle_callback_query(update: Update, context: ContextTypes.DEFAULT_TY
         keyboard = build_main_dashboard_keyboard()
         await safe_edit_message_text(query, text=text, reply_markup=keyboard)
 
+    # =========================================================================
+    # LUỒNG RIÊNG: HÓNG HỚT 24H (/honghot24h) TRÊN TELEGRAM BOT
+    # =========================================================================
+    elif data == "cmd_hh_dashboard":
+        text, kb = await asyncio.to_thread(_build_honghot_tg_panel)
+        await safe_edit_message_text(query, text=text, reply_markup=kb)
+
+    elif data == "cmd_hh_import_now":
+        await safe_edit_message_text(
+            query,
+            "⏳ <b>Đang kéo tối đa 5 clip mới nhất từ @hongbien_ez...</b>\n"
+            "• Nén nhẹ chuẩn 4G (faststart)\n"
+            "• Quét Gemini Vision tự che mờ vùng 18+/máu me/vũ khí\n"
+            "• Đẩy thẳng lên <code>tho-news.com/honghot24h</code> & đưa vào Queue tự động đăng!"
+        )
+        res_text, kb = await asyncio.to_thread(_run_honghot_import_and_push, "hongbien_ez", 5)
+        await safe_edit_message_text(query, text=res_text, reply_markup=kb)
+
+    elif data == "cmd_hh_post_batch":
+        await safe_edit_message_text(
+            query,
+            "🚀 <b>Đang bắn đồng loạt các bài Hóng Hớt 24H KHÁC NHAU cho các Fanpage đã chọn...</b>\n"
+            "<i>Mỗi Page 1 bài riêng (0% trùng), tự động thả comment đúng link ID video!</i>"
+        )
+        res_text, kb = await asyncio.to_thread(_run_honghot_batch_post)
+        await safe_edit_message_text(query, text=res_text, reply_markup=kb)
+
     elif data == "cmd_view_social":
         stats = get_video_stats()
         text = (
@@ -596,6 +623,44 @@ async def handle_video_message(update: Update, context: ContextTypes.DEFAULT_TYP
         await tg_file.download_to_drive(custom_path=str(save_path))
         mark_video_downloaded(file_unique_id, clean_name, {"size_mb": file_size_mb})
 
+        # Khi chế độ video thô cũ đang tắt -> forward video vào Bot sẽ tự đưa vào Luồng Riêng Hóng Hớt 24H!
+        if not ENABLE_LEGACY_RAW_COLLECTOR:
+            raw_caption = (message.caption or "").strip()
+            await status_reply.edit_text(
+                "⏳ <b>Đang xử lý clip vào Luồng Hóng Hớt 24H...</b>\n"
+                "• Nén chuẩn 4G (faststart) + cắt ảnh poster\n"
+                "• Quét Gemini Vision tự che mờ vùng nhạy cảm 18+\n"
+                "• Đẩy lên <code>tho-news.com/honghot24h</code> & xếp hàng Auto-Đăng!",
+                parse_mode=ParseMode.HTML
+            )
+            entry = await asyncio.to_thread(_import_forwarded_video_to_honghot, save_path, raw_caption)
+            try:
+                if save_path.exists():
+                    save_path.unlink()
+            except Exception:
+                pass
+            if entry:
+                msg_ok = (
+                    "✅ <b>ĐÃ NẠP CLIP VÀO LUỒNG HÓNG HỚT 24H THÀNH CÔNG!</b>\n"
+                    "━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+                    f"📰 <b>Tiêu đề:</b> {entry.get('title', '')}\n"
+                    f"🛡️ <b>Che mờ Vision AI:</b> {entry.get('censored_regions', 0)} vùng nhạy cảm\n"
+                    f"🌐 <b>Link Web:</b> {entry.get('web_url', '')}\n\n"
+                    "⏰ <i>Bài đã vào hàng đợi riêng Hóng Hớt 24H — tới khung giờ vàng sẽ tự động đăng ảnh đã che mờ lên Fanpage + thả comment đúng link này!</i>"
+                )
+                kb = InlineKeyboardMarkup([
+                    [InlineKeyboardButton("🚀 Đăng Đồng Loạt N Page Ngay", callback_data="cmd_hh_post_batch", style="success")],
+                    [InlineKeyboardButton("📰 Kho Hóng Hớt 24H", callback_data="cmd_hh_dashboard", style="primary")],
+                    [InlineKeyboardButton("🏠 Về Bảng Điều Khiển", callback_data="cmd_back_home", style="primary")],
+                ])
+                await status_reply.edit_text(text=msg_ok, reply_markup=kb, parse_mode=ParseMode.HTML)
+            else:
+                await status_reply.edit_text(
+                    "⛔ <b>Clip bị từ chối bởi bộ lọc an toàn (18+/bạo lực cực đoan) hoặc lỗi xử lý.</b>",
+                    parse_mode=ParseMode.HTML
+                )
+            return
+
         settings = load_settings()
         is_auto = settings.get("auto_pipeline_on_receive", True)
 
@@ -669,6 +734,139 @@ async def queue_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 
+def _git_push_honghot() -> bool:
+    try:
+        subprocess.run(["git", "add", "web/honghot24h/"], cwd=str(ROOT_DIR), check=False)
+        subprocess.run(["git", "commit", "-m", "Auto-sync honghot24h clips from Telegram Bot"], cwd=str(ROOT_DIR), check=False)
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(ROOT_DIR), check=False)
+        pr = subprocess.run(["git", "push", "origin", "main"], cwd=str(ROOT_DIR), check=False)
+        return pr.returncode == 0
+    except Exception:
+        return False
+
+
+def _load_hh_modules():
+    auto_dir = ROOT_DIR / "automation"
+    social_dir = ROOT_DIR / "automation" / "4_social_poster"
+    for d in (auto_dir, social_dir):
+        if str(d) not in sys.path:
+            sys.path.insert(0, str(d))
+    import honghot24h_importer
+    import honghot_service
+    return honghot24h_importer, honghot_service
+
+
+def _build_honghot_tg_panel():
+    imp, svc = _load_hh_modules()
+    db = imp.load_posts_db()
+    all_posts = list((db.get("posts") or {}).values())
+    pending = svc.get_pending_posts()
+    cfg = svc.get_honghot_config()
+    sel_pages = cfg.get("selected_page_ids") or []
+    auto_str = "🟢 ĐANG BẬT" if cfg.get("auto_enabled") else "⚪ ĐANG TẮT (bật ở Web Admin :5050)"
+    slots_str = ", ".join(cfg.get("daily_time_slots") or ["08:30", "12:00", "18:00", "21:00"])
+
+    lines = [
+        "📰 <b>LUỒNG RIÊNG: HÓNG HỚT 24H (/honghot24h)</b>",
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        f"📦 <b>Tổng kho bài:</b> {len(all_posts)} bài",
+        f"⏳ <b>Chờ đăng Fanpage:</b> {len(pending)} bài chưa đăng",
+        f"🔵 <b>Fanpage đang chọn:</b> {len(sel_pages)} Page (0% trùng bài)",
+        f"⏰ <b>Tự động đăng 24/7:</b> {auto_str}",
+        f"🕒 <b>Khung giờ vàng:</b> <code>{slots_str}</code>",
+        "",
+        "💡 <i>Mẹo: Bấm nút bên dưới để kéo clip từ @hongbien_ez, hoặc <b>Forward trực tiếp video bất kỳ</b> vào Bot để đưa ngay lên /honghot24h!</i>",
+    ]
+    kb = InlineKeyboardMarkup([
+        [InlineKeyboardButton("📥 Kéo 5 Clip Mới (@hongbien_ez)", callback_data="cmd_hh_import_now", style="success")],
+        [InlineKeyboardButton("🚀 Đăng Đồng Loạt N Page Ngay", callback_data="cmd_hh_post_batch", style="danger")],
+        [InlineKeyboardButton("🌐 Mở Web /honghot24h", url="https://tho-news.com/honghot24h/")],
+        [InlineKeyboardButton("🏠 Về Bảng Điều Khiển", callback_data="cmd_back_home", style="primary")],
+    ])
+    return "\n".join(lines), kb
+
+
+def _run_honghot_import_and_push(channel: str = "hongbien_ez", limit: int = 5):
+    imp, _ = _load_hh_modules()
+    items = imp.scrape_telegram_channel(channel, limit=limit)
+    pushed = _git_push_honghot() if items else False
+    if items:
+        lines = [
+            f"✅ <b>ĐÃ KÉO THÀNH CÔNG {len(items)} CLIP TỪ @{channel}!</b>",
+            "━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        ]
+        for idx, it in enumerate(items, start=1):
+            lines.append(
+                f"{idx}. <b>{it.get('title', '')[:65]}</b>\n"
+                f"   🛡️ Che mờ: {it.get('censored_regions', 0)} vùng • {it.get('web_url', '')}"
+            )
+        lines.append(
+            "\n🌐 " + ("Đã đẩy lên <b>tho-news.com/honghot24h</b> & xếp vào Hàng đợi Tự Động Đăng!" if pushed else "Đã lưu vào kho & xếp vào Hàng đợi Tự Động Đăng!")
+        )
+    else:
+        lines = [
+            f"📭 <b>Chưa có clip mới tải được từ @{channel}.</b>",
+            "<i>(Các clip cũ đã có trong kho hoặc clip >20MB Telegram ẩn link — ông có thể Forward trực tiếp clip đó vào Bot để nạp ngay!)</i>",
+        ]
+    kb = InlineKeyboardMarkup([
+        [InlineKeyboardButton("🚀 Đăng Đồng Loạt N Page Ngay", callback_data="cmd_hh_post_batch", style="success")],
+        [InlineKeyboardButton("📰 Xem Kho Hóng Hớt 24H", callback_data="cmd_hh_dashboard", style="primary")],
+        [InlineKeyboardButton("🏠 Về Bảng Điều Khiển", callback_data="cmd_back_home", style="primary")],
+    ])
+    return "\n".join(lines), kb
+
+
+def _run_honghot_batch_post():
+    _, svc = _load_hh_modules()
+    res = svc.post_batch_distinct_to_selected_pages()
+    if res.get("ok"):
+        lines = [
+            f"🎉 <b>ĐÃ ĐĂNG ĐỒNG LOẠT {res.get('posted_count', 0)} BÀI KHÁC NHAU!</b>",
+            "━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        ]
+        for item in res.get("results", []):
+            r = item.get("result", {})
+            if r.get("ok"):
+                lines.append(f"✅ <b>{r.get('page_name', 'Page')}</b> ← {item.get('title', '')[:50]}")
+            else:
+                lines.append(f"⚠️ {item.get('post_id')}: {r.get('error', '')[:80]}")
+    else:
+        lines = [f"⚠️ <b>Chưa đăng được:</b> {res.get('error', 'Không rõ nguyên nhân')}"]
+    kb = InlineKeyboardMarkup([
+        [InlineKeyboardButton("📰 Về Kho Hóng Hớt 24H", callback_data="cmd_hh_dashboard", style="primary")],
+        [InlineKeyboardButton("🏠 Về Bảng Điều Khiển", callback_data="cmd_back_home", style="primary")],
+    ])
+    return "\n".join(lines), kb
+
+
+def _import_forwarded_video_to_honghot(video_path: Path, raw_caption: str):
+    imp, _ = _load_hh_modules()
+    entry = imp.import_local_video(video_path, raw_caption)
+    if entry:
+        _git_push_honghot()
+    return entry
+
+
+async def honghot_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Lệnh /honghot - Mở bảng điều khiển riêng luồng Hóng Hớt 24H"""
+    text, kb = await asyncio.to_thread(_build_honghot_tg_panel)
+    await update.message.reply_text(text=text, reply_markup=kb, parse_mode=ParseMode.HTML)
+
+
+async def hhpull_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Lệnh /hhpull [kênh] [số lượng] - Kéo clip ngay từ Telegram vào /honghot24h"""
+    args = context.args or []
+    channel = args[0] if len(args) >= 1 else "hongbien_ez"
+    limit = int(args[1]) if len(args) >= 2 and args[1].isdigit() else 5
+    limit = max(1, min(10, limit))
+    wait_msg = await update.message.reply_text(
+        f"⏳ <b>Đang kéo tối đa {limit} clip mới nhất từ @{channel} vào /honghot24h...</b>",
+        parse_mode=ParseMode.HTML,
+    )
+    res_text, kb = await asyncio.to_thread(_run_honghot_import_and_push, channel, limit)
+    await wait_msg.edit_text(text=res_text, reply_markup=kb, parse_mode=ParseMode.HTML)
+
+
 async def _bot_error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     logger.warning(f"Telegram Bot handler warning: {context.error}")
 
@@ -700,6 +898,8 @@ def run_telegram_bot():
     app.add_handler(CommandHandler("start", start_command))
     app.add_handler(CommandHandler("menu", start_command))
     app.add_handler(CommandHandler("queue", queue_command))
+    app.add_handler(CommandHandler("honghot", honghot_command))
+    app.add_handler(CommandHandler("hhpull", hhpull_command))
     app.add_handler(CallbackQueryHandler(handle_callback_query))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_url_message))
     app.add_handler(MessageHandler(filters.VIDEO | filters.Document.VIDEO, handle_video_message))
