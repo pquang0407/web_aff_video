@@ -226,6 +226,49 @@
       margin-bottom: 8px;
       font-size: 12px;
     }
+    .pipeline-tabs {
+      max-width: 1420px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pipeline-tab-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pipeline-tab-btn.active {
+      background: linear-gradient(135deg, #1877f2, #ff0055);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(255, 0, 85, 0.28);
+    }
+    .hh-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .hh-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #0b0c14;
+      flex-shrink: 0;
+    }
     @media (max-width: 960px) {
       .container { grid-template-columns: 1fr; }
     }
@@ -238,7 +281,7 @@
       <div class="brand-icon">🚀</div>
       <div>
         <h1>Social Poster & Auto-Scheduler Admin (Module 4)</h1>
-        <p>Quản Trị Phiên Đăng Nhập (Token/Cookie) & Cài Đặt Lịch Tự Động Đăng 24/7</p>
+        <p>Quản Trị Phiên Đăng Nhập (Token/Cookie) & 2 Luồng Nội Dung Độc Lập</p>
       </div>
     </div>
     <div class="status-pills">
@@ -247,7 +290,67 @@
     </div>
   </header>
 
-  <main class="container">
+  <!-- THANH CHUYỂN 2 LUỒNG ĐỘC LẬP -->
+  <div class="pipeline-tabs">
+    <button type="button" class="pipeline-tab-btn active" id="tabBtnRabbit" onclick="switchAdminPipeline('rabbit')">
+      🐰🐻 Luồng 1: 3D Thỏ & Gấu (tho-news.com)
+    </button>
+    <button type="button" class="pipeline-tab-btn" id="tabBtnHongHot" onclick="switchAdminPipeline('honghot')">
+      📰 Luồng 2 (Riêng): Hóng Hớt 24H (tho-news.com/honghot24h)
+    </button>
+  </div>
+
+  <!-- LUỒNG 2 RIÊNG BIỆT: HÓNG HỚT 24H -->
+  <main class="container" id="honghotPipelineView" style="display:none;">
+    <div>
+      <section class="card highlight-card">
+        <div class="card-title">
+          <span>📥 1. KÉO CLIP TỪ KÊNH TELEGRAM (TỰ CHE MỜ 18+)</span>
+          <span style="font-size:11px; color:var(--green)">Tách riêng 100%</span>
+        </div>
+        <div class="note-box">
+          Luồng này lưu hoàn toàn riêng tại <code>web/honghot24h/</code>, không trộn lẫn với kho Thỏ & Gấu 3D. Ảnh cắt đăng Facebook tự động quét <strong>Gemini Vision</strong> để làm mờ máu me, dao kéo, vũ khí, vùng nhạy cảm 18+.
+        </div>
+        <label>Tên kênh Telegram công khai (VD: hongbien_ez):</label>
+        <input type="text" id="hhChannelInput" value="hongbien_ez" placeholder="hongbien_ez">
+
+        <label>Số clip mới nhất muốn kéo mỗi lần:</label>
+        <input type="number" id="hhLimitInput" value="3" min="1" max="10">
+
+        <button class="btn btn-green" id="btnHhImport" style="width:100%; margin-top:12px;" onclick="importHongHotClips()">
+          📥 Kéo Clip, Tự Che Mờ 18+ & Đẩy Lên /honghot24h
+        </button>
+        <div id="hhImportStatus" style="margin-top:10px; font-size:12px; color:var(--muted);"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>🔵 2. CÀI ĐẶT ĐĂNG FANPAGE RIÊNG CHO HÓNG HỚT 24H</span>
+        </div>
+        <label>Chọn Fanpage Facebook dùng để đăng ảnh Hóng Hớt 24H:</label>
+        <select id="hhFbPageSelect">
+          <option value="">-- Dùng Page mặc định --</option>
+        </select>
+
+        <label>Mẫu bình luận tự động thả link dưới ảnh ({url} = link /honghot24h/?p=...):</label>
+        <input type="text" id="hhCommentTpl" value="Xem trọn vẹn đoạn clip tại đây: {url}">
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <div class="card-title">
+          <span>🎬 KHO BÀI VIẾT RIÊNG: HÓNG HỚT 24H (<span id="hhCountBadge">0</span>)</span>
+          <button class="btn btn-surface" style="padding:6px 12px; font-size:12px;" onclick="loadHongHotList()">🔄 Tải lại</button>
+        </div>
+        <div id="hhPostsContainer" style="min-height:120px;">
+          <p style="color:var(--muted); font-size:13px;">Đang tải danh sách bài viết Hóng Hớt 24H...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main class="container" id="rabbitPipelineView">
     <!-- CỘT TRÁI: CÀI ĐẶT LỊCH TỰ ĐỘNG 24/7 + TOKEN/COOKIE PHIÊN ĐĂNG NHẬP -->
     <div>
       <!-- 1. BỘ LẬP LỊCH TỰ ĐỘNG 24/7 (KHÔNG CẦN BẤM TAY) -->
@@ -1013,6 +1116,163 @@
       } finally {
         btn.disabled = false;
         btn.innerText = "⚡ Tải & Chạy Pipeline";
+      }
+    }
+
+    // =========================================================================
+    // LUỒNG RIÊNG: HÓNG HỚT 24H (/honghot24h) — TÁCH BIỆT 100% VỚI THỎ & GẤU
+    // =========================================================================
+    let HH_POSTS = [];
+
+    function switchAdminPipeline(mode) {
+      const rbView = document.getElementById("rabbitPipelineView");
+      const hhView = document.getElementById("honghotPipelineView");
+      const rbBtn = document.getElementById("tabBtnRabbit");
+      const hhBtn = document.getElementById("tabBtnHongHot");
+      if (mode === "honghot") {
+        rbView.style.display = "none";
+        hhView.style.display = "grid";
+        rbBtn.classList.remove("active");
+        hhBtn.classList.add("active");
+        syncHongHotPageDropdown();
+        loadHongHotList();
+      } else {
+        rbView.style.display = "grid";
+        hhView.style.display = "none";
+        rbBtn.classList.add("active");
+        hhBtn.classList.remove("active");
+      }
+    }
+
+    function syncHongHotPageDropdown() {
+      const sel = document.getElementById("hhFbPageSelect");
+      if (!sel) return;
+      const pages = (STATE.fb_pages && STATE.fb_pages.pages) ? STATE.fb_pages.pages : [];
+      const curVal = sel.value;
+      sel.innerHTML = '<option value="">-- Chọn Fanpage đăng Hóng Hớt 24H --</option>' +
+        pages.map(p => `<option value="${p.id}">${p.name} (${p.id})</option>`).join("");
+      if (curVal) sel.value = curVal;
+    }
+
+    function renderHongHotPosts() {
+      const box = document.getElementById("hhPostsContainer");
+      const badge = document.getElementById("hhCountBadge");
+      if (badge) badge.textContent = HH_POSTS.length;
+      if (!box) return;
+      if (!HH_POSTS.length) {
+        box.innerHTML = '<p style="color:var(--muted); font-size:13px;">Chưa có bài viết nào trong kho Hóng Hớt 24H. Hãy bấm nút Kéo Clip bên trái!</p>';
+        return;
+      }
+      box.innerHTML = HH_POSTS.map(p => {
+        const webUrl = `https://tho-news.com/honghot24h/?p=${encodeURIComponent(p.id)}`;
+        const thumbUrl = `/api/honghot/media/${encodeURIComponent(p.id)}_poster.jpg`;
+        const statusBadge = p.posted_fb
+          ? `<span class="badge badge-posted">✓ Đã đăng FB (${p.fb_page_name || "Page"})</span>`
+          : `<span class="badge badge-ready">Chưa đăng FB</span>`;
+        return `
+          <div class="hh-item">
+            <img class="hh-thumb" src="${thumbUrl}" alt="" onerror="this.style.opacity=0.25">
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:800; font-size:13px; margin-bottom:4px;">${p.title || p.id}</div>
+              <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">
+                ${p.date || "Hôm nay"} • <a href="${webUrl}" target="_blank" style="color:#66b2ff;">${webUrl}</a>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                ${statusBadge}
+                <button class="btn btn-blue" style="padding:5px 10px; font-size:11px;" onclick="postHongHotToFb('${p.id}')">📸 Đăng Ảnh + Cmt Link FB</button>
+                <button class="btn btn-surface" style="padding:5px 10px; font-size:11px; color:#ff6b81;" onclick="deleteHongHotPost('${p.id}')">🗑️ Xóa</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadHongHotList() {
+      try {
+        const res = await fetch("/api/honghot/list");
+        const data = await res.json();
+        if (data.ok) {
+          HH_POSTS = data.posts || [];
+          renderHongHotPosts();
+        }
+      } catch (e) {
+        console.error("Lỗi tải danh sách Hóng Hớt 24H:", e);
+      }
+    }
+
+    async function importHongHotClips() {
+      const btn = document.getElementById("btnHhImport");
+      const st = document.getElementById("hhImportStatus");
+      const channel = (document.getElementById("hhChannelInput").value || "hongbien_ez").trim();
+      const limit = parseInt(document.getElementById("hhLimitInput").value || "3", 10);
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang kéo clip, quét che mờ 18+ & đẩy lên web...";
+      st.style.color = "var(--gold)";
+      st.textContent = "Đang tải video từ Telegram, nén chuẩn 4G và kiểm duyệt ảnh bằng Gemini Vision...";
+      try {
+        const res = await fetch("/api/honghot/import", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel, limit })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          HH_POSTS = data.posts || [];
+          renderHongHotPosts();
+          st.style.color = "var(--green)";
+          st.textContent = `✅ Đã nhập mới ${data.imported_count} clip từ @${channel}${data.git_pushed ? " và đẩy lên tho-news.com/honghot24h!" : "!"}`;
+        } else {
+          st.style.color = "#ff6b81";
+          st.textContent = "Lỗi: " + (data.error || "Không thể kéo clip");
+        }
+      } catch (e) {
+        st.style.color = "#ff6b81";
+        st.textContent = "Lỗi kết nối: " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📥 Kéo Clip, Tự Che Mờ 18+ & Đẩy Lên /honghot24h";
+      }
+    }
+
+    async function postHongHotToFb(postId) {
+      const pageId = (document.getElementById("hhFbPageSelect").value || "").trim();
+      const cmtTpl = (document.getElementById("hhCommentTpl").value || "").trim();
+      if (!confirm("Đăng ảnh đã che mờ lên Fanpage Facebook và tự động bình luận link /honghot24h/?p=" + postId + "?")) return;
+      try {
+        const res = await fetch("/api/honghot/post-fb", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ post_id: postId, page_id: pageId, comment_template: cmtTpl })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          HH_POSTS = data.posts || HH_POSTS;
+          renderHongHotPosts();
+          alert("✅ Đã đăng ảnh + thả comment link thành công lên " + (data.result?.page_name || "Fanpage") + "!");
+        } else {
+          alert("⚠️ Lỗi đăng FB: " + (data.result?.error || data.error || "Không rõ"));
+        }
+      } catch (e) {
+        alert("Lỗi kết nối: " + e.message);
+      }
+    }
+
+    async function deleteHongHotPost(postId) {
+      if (!confirm("Xóa vĩnh viễn bài viết & video " + postId + " khỏi /honghot24h?")) return;
+      try {
+        const res = await fetch("/api/honghot/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ post_id: postId })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          HH_POSTS = data.posts || [];
+          renderHongHotPosts();
+        }
+      } catch (e) {
+        alert("Lỗi xóa bài: " + e.message);
       }
     }
 

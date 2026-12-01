@@ -419,3 +419,64 @@ def publish_video_and_auto_comment(
         "comment_id": comment_id,
         "comment_text": comment_text,
     }
+
+
+def publish_photo_with_auto_comment(
+    photo_path: Path,
+    caption: str,
+    comment_text: str,
+    page_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Đăng ẢNH ĐÃ CHE MỜ lên Facebook Fanpage (/{page_id}/photos)
+    và tự động bình luận link https://tho-news.com/honghot24h/?p=... ngay bên dưới.
+    Dùng riêng cho luồng Hóng Hớt 24H (tách biệt với Thỏ & Gấu 3D).
+    """
+    page = get_selected_page(page_id)
+    if not page or not page.get("access_token"):
+        return {
+            "ok": False,
+            "error": "Chưa chọn Fanpage hoặc thiếu Page Access Token hợp lệ.",
+        }
+    if not photo_path.exists():
+        return {"ok": False, "error": f"Không tìm thấy ảnh thumbnail: {photo_path}"}
+
+    p_id = page["id"]
+    p_name = page.get("name", p_id)
+    token = page["access_token"]
+
+    upload_url = f"https://graph.facebook.com/v21.0/{p_id}/photos"
+    with open(photo_path, "rb") as f:
+        res = requests.post(
+            upload_url,
+            data={"caption": caption, "access_token": token, "published": "true"},
+            files={"source": (photo_path.name, f, "image/jpeg")},
+            timeout=60,
+        )
+    if not res.ok:
+        return {"ok": False, "error": f"Lỗi đăng ảnh FB ({res.status_code}): {res.text[:260]}"}
+
+    data = res.json()
+    post_id = data.get("post_id") or data.get("id")
+    comment_id = None
+    if comment_text and post_id:
+        time.sleep(2)
+        for target_id in [post_id, f"{p_id}_{post_id}"]:
+            cmt_res = requests.post(
+                f"https://graph.facebook.com/v21.0/{target_id}/comments",
+                data={"message": comment_text, "access_token": token},
+                timeout=30,
+            )
+            if cmt_res.ok:
+                comment_id = cmt_res.json().get("id")
+                break
+
+    return {
+        "ok": True,
+        "page_id": p_id,
+        "page_name": p_name,
+        "post_id": post_id,
+        "post_url": f"https://www.facebook.com/{post_id}",
+        "comment_id": comment_id,
+        "comment_text": comment_text,
+    }

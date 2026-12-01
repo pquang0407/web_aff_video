@@ -148,6 +148,35 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": True, "jobs": jobs})
             return
 
+        # =====================================================================
+        # LUỒNG RIÊNG: HÓNG HỚT 24H (/honghot24h) — TÁCH BIỆT 100% VỚI THỎ & GẤU
+        # =====================================================================
+        if path == "/api/honghot/list":
+            import sys
+            auto_dir = Path(__file__).resolve().parent.parent
+            if str(auto_dir) not in sys.path:
+                sys.path.insert(0, str(auto_dir))
+            import honghot24h_importer
+            db = honghot24h_importer.load_posts_db()
+            posts_list = list((db.get("posts") or {}).values())
+            self._send_json({"ok": True, "posts": posts_list})
+            return
+
+        if path.startswith("/api/honghot/media/"):
+            fname = Path(path.replace("/api/honghot/media/", "")).name
+            media_file = config.BASE_DIR / "web" / "honghot24h" / "media" / fname
+            if media_file.exists() and media_file.is_file():
+                raw = media_file.read_bytes()
+                ctype = "image/jpeg" if fname.lower().endswith((".jpg", ".jpeg")) else "video/mp4"
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+            self._send_json({"ok": False, "error": "Media not found"}, 404)
+            return
+
         self._send_json({"ok": False, "error": "Not found"}, 404)
 
     def do_POST(self) -> None:
@@ -336,6 +365,97 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
                     "pipeline": res,
                     "queue": poster.get_social_queue(),
                 })
+                return
+
+            # =================================================================
+            # LUỒNG RIÊNG: HÓNG HỚT 24H (/honghot24h) — TÁCH BIỆT 100%
+            # =================================================================
+            if path == "/api/honghot/import":
+                import subprocess, sys
+                auto_dir = Path(__file__).resolve().parent.parent
+                if str(auto_dir) not in sys.path:
+                    sys.path.insert(0, str(auto_dir))
+                import honghot24h_importer
+                channel = (payload.get("channel") or "hongbien_ez").strip()
+                limit = max(1, min(10, int(payload.get("limit", 3))))
+                items = honghot24h_importer.scrape_telegram_channel(channel, limit=limit)
+                git_pushed = False
+                if items:
+                    try:
+                        subprocess.run(["git", "add", "web/honghot24h/"], cwd=str(config.BASE_DIR), check=False)
+                        subprocess.run(["git", "commit", "-m", f"Import {len(items)} honghot24h clips from {channel}"], cwd=str(config.BASE_DIR), check=False)
+                        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(config.BASE_DIR), check=False)
+                        pr = subprocess.run(["git", "push", "origin", "main"], cwd=str(config.BASE_DIR), check=False)
+                        git_pushed = (pr.returncode == 0)
+                    except Exception:
+                        pass
+                db = honghot24h_importer.load_posts_db()
+                self._send_json({
+                    "ok": True,
+                    "imported_count": len(items),
+                    "git_pushed": git_pushed,
+                    "posts": list((db.get("posts") or {}).values()),
+                })
+                return
+
+            if path == "/api/honghot/post-fb":
+                import sys
+                auto_dir = Path(__file__).resolve().parent.parent
+                if str(auto_dir) not in sys.path:
+                    sys.path.insert(0, str(auto_dir))
+                import honghot24h_importer
+                post_id = (payload.get("post_id") or "").strip()
+                page_id = (payload.get("page_id") or "").strip() or None
+                cmt_tpl = (payload.get("comment_template") or "Xem trọn vẹn đoạn clip tại đây: {url}").strip()
+                db = honghot24h_importer.load_posts_db()
+                post = (db.get("posts") or {}).get(post_id)
+                if not post:
+                    self._send_json({"ok": False, "error": "Không tìm thấy bài viết Hóng Hớt 24H!"}, 404)
+                    return
+                poster_path = config.BASE_DIR / "web" / "honghot24h" / "media" / f"{post_id}_poster.jpg"
+                web_url = f"https://tho-news.com/honghot24h/?p={post_id}"
+                fb_res = fb_service.publish_photo_with_auto_comment(
+                    photo_path=poster_path,
+                    caption=post.get("title", ""),
+                    comment_text=cmt_tpl.replace("{url}", web_url),
+                    page_id=page_id,
+                )
+                if fb_res.get("ok"):
+                    post["posted_fb"] = True
+                    post["fb_page_name"] = fb_res.get("page_name", "")
+                    post["fb_post_url"] = fb_res.get("post_url", "")
+                    honghot24h_importer.save_posts_db_and_js(db)
+                self._send_json({
+                    "ok": bool(fb_res.get("ok")),
+                    "result": fb_res,
+                    "posts": list((db.get("posts") or {}).values()),
+                })
+                return
+
+            if path == "/api/honghot/delete":
+                import subprocess, sys
+                auto_dir = Path(__file__).resolve().parent.parent
+                if str(auto_dir) not in sys.path:
+                    sys.path.insert(0, str(auto_dir))
+                import honghot24h_importer
+                post_id = (payload.get("post_id") or "").strip()
+                db = honghot24h_importer.load_posts_db()
+                posts = db.get("posts") or {}
+                if post_id in posts:
+                    del posts[post_id]
+                    honghot24h_importer.save_posts_db_and_js(db)
+                for ext in (".mp4", "_poster.jpg"):
+                    f = config.BASE_DIR / "web" / "honghot24h" / "media" / f"{post_id}{ext}"
+                    if f.exists():
+                        f.unlink()
+                try:
+                    subprocess.run(["git", "add", "-A", "web/honghot24h/"], cwd=str(config.BASE_DIR), check=False)
+                    subprocess.run(["git", "commit", "-m", f"Delete honghot24h post {post_id}"], cwd=str(config.BASE_DIR), check=False)
+                    subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(config.BASE_DIR), check=False)
+                    subprocess.run(["git", "push", "origin", "main"], cwd=str(config.BASE_DIR), check=False)
+                except Exception:
+                    pass
+                self._send_json({"ok": True, "posts": list(posts.values())})
                 return
 
             if path == "/api/rabbit-bear/complete":
