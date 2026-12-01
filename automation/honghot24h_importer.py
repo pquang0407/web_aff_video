@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+"""
+HONGHOT24H_IMPORTER.PY
+- Tự động lấy bài viết & video từ kênh Telegram công khai (VD: https://t.me/s/hongbien_ez)
+  hoặc từ file video forward trực tiếp qua Telegram Bot.
+- Nén video nhẹ chuẩn web 4G (-crf 26 -maxrate 1200k -movflags +faststart).
+- Trích xuất ảnh thumbnail và dùng Gemini Vision (gemini-3.5-flash-lite / 3.1-flash-lite)
+  tự động phát hiện & LÀM MỜ (blur + pixelate) các vùng nhạy cảm / 18+ (máu me, dao kéo, vũ khí,
+  vết thương, vùng nhạy cảm...) trước khi lưu ảnh đăng Facebook Fanpage & web.
+- Tự động cập nhật web/honghot24h/posts_db.json & web/honghot24h/posts.js.
+"""
+
+import argparse
+import base64
+import json
+import logging
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
+from bs4 import BeautifulSoup
+from PIL import Image, ImageFilter
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="[%(asctime)s] [%(levelname)s] %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger("HongHot24H")
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+HONGHOT_DIR = BASE_DIR / "web" / "honghot24h"
+MEDIA_DIR = HONGHOT_DIR / "media"
+POSTS_DB_PATH = HONGHOT_DIR / "posts_db.json"
+POSTS_JS_PATH = HONGHOT_DIR / "posts.js"
+
+MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+
+DEFAULT_AFFILIATE_URL = "https://shp.tho-hoantien.com/vtOWH1"
+PUBLIC_BASE_URL = "https://tho-news.com/honghot24h"
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite-preview"]
+
+# Từ khóa cực đoan cần chặn thẳng để bảo vệ Fanpage & Domain
+HARD_BLOCK_KEYWORDS = [
+    "tự tử", "nhảy lầu", "chặt đầu", "hiếp dâm", "ấu dâm", "khiêu dâm", "18+ full", "clip sex", "lộ clip"
+]
+
+
+def load_gemini_key() -> str:
+    if os.environ.get("GEMINI_API_KEY"):
+        return os.environ["GEMINI_API_KEY"].strip()
+    env_path = BASE_DIR / ".env"
+    if env_path.exists():
+        m = re.search(r"^GEMINI_API_KEY=(.+)$", env_path.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1).strip()
+    return ""
+
+
+def clean_caption_for_fb(raw_text: str) -> Tuple[str, str]:
+    """Làm sạch tiêu đề & mô tả, bỏ emoji thừa, spam kênh gốc, giữ gọn gàng an toàn Facebook"""
+    t = (raw_text or "").strip()
+    # Bỏ link/mention kênh Telegram nguồn
+    t = re.sub(r"https?://\S+", "", t)
+    t = re.sub(r"@\w+", "", t)
+    # Bỏ emoji thừa & ký tự đặc biệt đầu câu (‼, ❗...)
+    t = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\u203C\u2049]", "", t)
+    t = re.sub(r"\s+", " ", t).strip(" -•|:,.")
+
+    if not t:
+        return (
+            "Khoảnh khắc đời sống đang gây chú ý trên mạng xã hội",
+            "Xem trọn vẹn đoạn clip bên dưới.",
+        )
+
+    # Tách tiêu đề ngắn (<= 95 ký tự) và dòng mô tả phụ
+    parts = re.split(r"(?<=[.!?])\s+", t, maxsplit=1)
+    title = parts[0].strip()
+    subtitle = parts[1].strip() if len(parts) > 1 else "Xem trọn vẹn đoạn clip bên dưới."
+
+    if len(title) > 95:
+        cut = title[:95].rsplit(" ", 1)[0].strip()
+        title = (cut or title[:95]) + "..."
+    if len(subtitle) > 150:
+        cut = subtitle[:150].rsplit(" ", 1)[0].strip()
+        subtitle = (cut or subtitle[:150]) + "..."
+    return title, subtitle
+
+
+def detect_sensitive_regions_gemini(image_path: Path) -> Dict[str, Any]:
+    """
+    Dùng Gemini Vision phát hiện vùng nhạy cảm / 18+ / máu me / dao kéo / vũ khí trên ảnh thumbnail.
+    Trả về: {"block": bool, "reason": str, "boxes": [[ymin, xmin, ymax, xmax], ...]} (tọa độ 0..1000)
+    """
+    api_key = load_gemini_key()
+    if not api_key:
+        logger.warning("Thiếu GEMINI_API_KEY, bỏ qua bước quét Vision AI.")
+        return {"block": False, "reason": "", "boxes": []}
+
+    img_b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
+    prompt = (
+        "Bạn là hệ thống kiểm duyệt ảnh thumbnail chuẩn an toàn Facebook/Meta.\n"
+        "Hãy kiểm tra ảnh này và tìm TẤT CẢ các vùng cần làm mờ (che) để tránh vi phạm chính sách 18+/bạo lực/nhạy cảm:\n"
+        "- Máu me, vết thương hở, tai nạn va chạm ghê rợn\n"
+        "- Dao, kéo, hung khí, vũ khí, gậy gộc, vật sắc nhọn, cảnh xô xát/khống chế bạo lực\n"
+        "- Vùng nhạy cảm cơ thể, hở hang, nội y, 18+\n"
+        "- Biển số xe rõ nét hoặc khuôn mặt nạn nhân/chi tiết phản cảm\n\n"
+        "Trả về DUY NHẤT JSON thuần:\n"
+        "{\n"
+        '  "block": false,\n'
+        '  "reason": "Lý do ngắn gọn (nếu block=true vì cực kỳ ghê rợn/khiêu dâm không thể chỉ làm mờ)",\n'
+        '  "boxes": [[ymin, xmin, ymax, xmax]]\n'
+        "}\n"
+        "Trong đó mỗi box là tọa độ chuẩn hóa 0..1000 (số nguyên). Nếu ảnh hoàn toàn sạch, trả boxes: []."
+    )
+
+    payload = {
+        "contents": [{
+            "parts": [
+                {"text": prompt},
+                {"inline_data": {"mime_type": "image/jpeg", "data": img_b64}},
+            ]
+        }],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }
+
+    for model in GEMINI_MODELS:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            r = requests.post(url, json=payload, timeout=25)
+            if r.status_code != 200:
+                logger.warning(f"Gemini Vision ({model}) HTTP {r.status_code}")
+                continue
+            data = r.json()
+            txt = data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+            if not txt:
+                continue
+            txt = re.sub(r"^```json\s*|\s*```$", "", txt.strip(), flags=re.I)
+            parsed = json.loads(txt)
+            return {
+                "block": bool(parsed.get("block", False)),
+                "reason": str(parsed.get("reason", "")),
+                "boxes": parsed.get("boxes") if isinstance(parsed.get("boxes"), list) else [],
+            }
+        except Exception as e:
+            logger.warning(f"Lỗi Gemini Vision ({model}): {e}")
+    return {"block": False, "reason": "", "boxes": []}
+
+
+def apply_blur_censor(src_jpg: Path, dst_jpg: Path, boxes: List[List[int]]) -> int:
+    """Làm mờ mạnh + pixelate các vùng nhạy cảm được phát hiện để ảnh đăng Facebook an toàn 100%"""
+    img = Image.open(src_jpg).convert("RGB")
+    w, h = img.size
+    censored_count = 0
+
+    for box in boxes:
+        if not isinstance(box, (list, tuple)) or len(box) != 4:
+            continue
+        try:
+            ymin, xmin, ymax, xmax = [float(v) for v in box]
+            # Mở rộng nhẹ vùng che thêm 6% mỗi cạnh để đảm bảo che kín
+            pad_x = max(12, int((xmax - xmin) / 1000.0 * w * 0.08))
+            pad_y = max(12, int((ymax - ymin) / 1000.0 * h * 0.08))
+            x1 = max(0, int(xmin / 1000.0 * w) - pad_x)
+            y1 = max(0, int(ymin / 1000.0 * h) - pad_y)
+            x2 = min(w, int(xmax / 1000.0 * w) + pad_x)
+            y2 = min(h, int(ymax / 1000.0 * h) + pad_y)
+            if x2 - x1 < 8 or y2 - y1 < 8:
+                continue
+
+            crop = img.crop((x1, y1, x2, y2))
+            # Pixelate + GaussianBlur cực mạnh
+            small_w = max(6, (x2 - x1) // 14)
+            small_h = max(6, (y2 - y1) // 14)
+            pixelated = crop.resize((small_w, small_h), Image.BILINEAR).resize((x2 - x1, y2 - y1), Image.NEAREST)
+            blurred = pixelated.filter(ImageFilter.GaussianBlur(radius=18))
+            img.paste(blurred, (x1, y1))
+            censored_count += 1
+        except Exception:
+            continue
+
+    img.save(dst_jpg, "JPEG", quality=88, optimize=True)
+    return censored_count
+
+
+def optimize_video_and_poster(raw_mp4: Path, post_id: str) -> Tuple[Optional[Path], Optional[Path], int, bool, str]:
+    """
+    Nén video nhẹ chuẩn 4G + cắt ảnh thumbnail ở giây 2.0 + quét & làm mờ vùng nhạy cảm 18+/máu me/vũ khí.
+    Trả về: (web_mp4, poster_jpg, censored_boxes_count, blocked, block_reason)
+    """
+    web_mp4 = MEDIA_DIR / f"{post_id}.mp4"
+    raw_jpg = MEDIA_DIR / f"{post_id}_raw.jpg"
+    poster_jpg = MEDIA_DIR / f"{post_id}_poster.jpg"
+
+    # 1. Nén video chuẩn web 4G (faststart, nhẹ, mượt)
+    cmd_vid = [
+        "ffmpeg", "-y", "-i", str(raw_mp4),
+        "-vf", "scale='min(720,iw)':-2",
+        "-c:v", "libx264", "-preset", "superfast", "-crf", "26",
+        "-maxrate", "1200k", "-bufsize", "2400k",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+        "-c:a", "aac", "-b:a", "128k",
+        str(web_mp4),
+    ]
+    subprocess.run(cmd_vid, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # 2. Cắt ảnh thumbnail tại giây 2.0 (fallback 0.5s nếu clip ngắn)
+    cmd_thumb = ["ffmpeg", "-y", "-ss", "00:00:02.0", "-i", str(web_mp4), "-vframes", "1", "-q:v", "2", str(raw_jpg)]
+    subprocess.run(cmd_thumb, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not raw_jpg.exists() or raw_jpg.stat().st_size < 1000:
+        cmd_thumb2 = ["ffmpeg", "-y", "-ss", "00:00:00.5", "-i", str(web_mp4), "-vframes", "1", "-q:v", "2", str(raw_jpg)]
+        subprocess.run(cmd_thumb2, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # 3. Quét Gemini Vision & làm mờ vùng nhạy cảm / 18+ / máu me / dao kéo / vũ khí
+    vision = detect_sensitive_regions_gemini(raw_jpg)
+    if vision.get("block"):
+        for f in (web_mp4, raw_jpg, poster_jpg):
+            if f.exists():
+                f.unlink()
+        return None, None, 0, True, vision.get("reason", "Nội dung nhạy cảm/bạo lực cực đoan")
+
+    censored_count = apply_blur_censor(raw_jpg, poster_jpg, vision.get("boxes", []))
+    if raw_jpg.exists():
+        raw_jpg.unlink()
+
+    return web_mp4, poster_jpg, censored_count, False, ""
+
+
+def load_posts_db() -> Dict[str, Any]:
+    if POSTS_DB_PATH.exists():
+        try:
+            return json.loads(POSTS_DB_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"posts": {}}
+
+
+def save_posts_db_and_js(db: Dict[str, Any]) -> None:
+    POSTS_DB_PATH.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+    js_obj = {
+        "brandName": "Hóng Hớt 24H",
+        "affiliateUrl": DEFAULT_AFFILIATE_URL,
+        "posts": db.get("posts", {}),
+    }
+    js_content = (
+        "/**\n"
+        " * KHO BÀI VIẾT & CLIP RIÊNG CHO https://tho-news.com/honghot24h/\n"
+        " * Tự động sinh bởi automation/honghot24h_importer.py\n"
+        " */\n"
+        f"window.HONGHOT_CONFIG = {json.dumps(js_obj, ensure_ascii=False, indent=2)};\n"
+    )
+    POSTS_JS_PATH.write_text(js_content, encoding="utf-8")
+
+
+def upsert_post(post_id: str, title: str, subtitle: str, category: str = "Đời sống", source_post: str = "") -> Dict[str, Any]:
+    db = load_posts_db()
+    posts = db.setdefault("posts", {})
+    entry = {
+        "id": post_id,
+        "title": title,
+        "subtitle": subtitle,
+        "videoUrl": f"media/{post_id}.mp4",
+        "posterUrl": f"media/{post_id}_poster.jpg",
+        "date": datetime.now().strftime("%d/%m/%Y"),
+        "category": category,
+        "source": source_post,
+    }
+    # Đưa bài mới nhất lên đầu
+    new_posts = {post_id: entry}
+    for k, v in posts.items():
+        if k != post_id:
+            new_posts[k] = v
+    db["posts"] = new_posts
+    save_posts_db_and_js(db)
+    return entry
+
+
+def scrape_telegram_channel(channel: str, limit: int = 3) -> List[Dict[str, Any]]:
+    """Cào các bài đăng có video tải được trực tiếp từ https://t.me/s/<channel>"""
+    channel_clean = channel.strip().lstrip("@").split("/")[-1]
+    url = f"https://t.me/s/{channel_clean}"
+    logger.info(f"Đang quét kênh Telegram công khai: {url}")
+    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, "html.parser")
+
+    db = load_posts_db()
+    existing_ids = set(db.get("posts", {}).keys())
+    imported: List[Dict[str, Any]] = []
+
+    msgs = list(reversed(soup.select(".tgme_widget_message")))
+    for msg in msgs:
+        if len(imported) >= limit:
+            break
+        data_post = msg.get("data-post") or ""
+        if not data_post:
+            continue
+        post_num = data_post.split("/")[-1]
+        post_id = f"hh_{channel_clean}_{post_num}"
+        if post_id in existing_ids:
+            continue
+
+        video_tag = msg.select_one("video")
+        if not video_tag or not video_tag.get("src"):
+            continue
+        video_src = video_tag.get("src")
+
+        text_el = msg.select_one(".tgme_widget_message_text")
+        raw_text = text_el.get_text(" ", strip=True) if text_el else ""
+        if any(bad in raw_text.lower() for bad in HARD_BLOCK_KEYWORDS):
+            logger.warning(f"⛔ Bỏ qua {data_post} vì chứa từ khóa cực đoan/vi phạm.")
+            continue
+
+        title, subtitle = clean_caption_for_fb(raw_text)
+        tmp_mp4 = MEDIA_DIR / f"{post_id}_src.mp4"
+        try:
+            logger.info(f"📥 Đang tải clip {data_post}: {title[:60]}...")
+            vr = requests.get(video_src, headers={"User-Agent": "Mozilla/5.0"}, timeout=60, stream=True)
+            vr.raise_for_status()
+            with open(tmp_mp4, "wb") as f:
+                for chunk in vr.iter_content(chunk_size=65536):
+                    if chunk:
+                        f.write(chunk)
+
+            web_mp4, poster_jpg, censored_n, blocked, reason = optimize_video_and_poster(tmp_mp4, post_id)
+            if tmp_mp4.exists():
+                tmp_mp4.unlink()
+            if blocked:
+                logger.warning(f"⛔ Gemini Vision chặn bài {data_post}: {reason}")
+                continue
+
+            entry = upsert_post(post_id, title, subtitle, category="Đời sống", source_post=f"https://t.me/{data_post}")
+            entry["censored_regions"] = censored_n
+            entry["web_url"] = f"{PUBLIC_BASE_URL}/?p={post_id}"
+            imported.append(entry)
+            logger.info(
+                f"✅ Đã nhập '{post_id}' (che mờ {censored_n} vùng nhạy cảm) -> {entry['web_url']}"
+            )
+        except Exception as e:
+            logger.error(f"Lỗi xử lý {data_post}: {e}")
+            if tmp_mp4.exists():
+                tmp_mp4.unlink()
+
+    return imported
+
+
+def import_local_video(video_path: Path, raw_caption: str, category: str = "Đời sống") -> Optional[Dict[str, Any]]:
+    """Nhập video từ file local (dùng cho clip >20MB forward trực tiếp qua Telegram Bot)"""
+    if not video_path.exists():
+        logger.error(f"Không thấy file video: {video_path}")
+        return None
+    if any(bad in (raw_caption or "").lower() for bad in HARD_BLOCK_KEYWORDS):
+        logger.warning("⛔ Từ chối nhập clip vì chứa từ khóa cực đoan/vi phạm.")
+        return None
+
+    post_id = f"hh_{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    title, subtitle = clean_caption_for_fb(raw_caption)
+    web_mp4, poster_jpg, censored_n, blocked, reason = optimize_video_and_poster(video_path, post_id)
+    if blocked:
+        logger.warning(f"⛔ Gemini Vision chặn clip: {reason}")
+        return None
+
+    entry = upsert_post(post_id, title, subtitle, category=category)
+    entry["censored_regions"] = censored_n
+    entry["web_url"] = f"{PUBLIC_BASE_URL}/?p={post_id}"
+    logger.info(f"✅ Đã xuất bản clip '{post_id}' (che mờ {censored_n} vùng nhạy cảm) -> {entry['web_url']}")
+    return entry
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Hóng Hớt 24H Video Importer + Auto-Censor 18+/Sensitive Thumbnail")
+    parser.add_argument("--channel", default="", help="Tên kênh Telegram công khai (VD: hongbien_ez)")
+    parser.add_argument("--limit", type=int, default=3, help="Số clip tối đa mỗi lần quét kênh")
+    parser.add_argument("--video", default="", help="Đường dẫn file video .mp4 local (cho clip >20MB)")
+    parser.add_argument("--caption", default="", help="Tiêu đề / caption đi kèm video local")
+    parser.add_argument("--category", default="Đời sống", help="Chuyên mục bài viết")
+    args = parser.parse_args()
+
+    if args.video:
+        res = import_local_video(Path(args.video), args.caption, args.category)
+        if res:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+    elif args.channel:
+        items = scrape_telegram_channel(args.channel, limit=args.limit)
+        print(json.dumps({"imported_count": len(items), "items": items}, ensure_ascii=False, indent=2))
+    else:
+        parser.print_help()
+
+
+if __name__ == "__main__":
+    main()
