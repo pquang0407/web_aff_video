@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261201205620": {
+      "id": "tho_gau_3d_20261201205620",
+      "title": "[3D Thỏ & Gấu] Nhân quả",
+      "duration": "00:46",
+      "views": "151.5K",
+      "likes": "20.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261201205620.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201205620_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá bài học nhân quả sâu sắc từ truyện ngắn Tiếng chim trong bão ngay nhé! #ThoDoGauBeo #NhanQua #TruyenNgan #DocTruyenCungBan",
+      "relatedProducts": [
+        {
+          "title": "Sách truyện ngắn hay",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/KpkHsW"
+        },
+        {
+          "title": "Tiểu thuyết văn học",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Qozfey"
+        },
+        {
+          "title": "Sách phát triển bản thân",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/EiQq2t"
+        }
+      ]
+    },
     "tho_gau_3d_20261201202114": {
       "id": "tho_gau_3d_20261201202114",
       "title": "[3D Thỏ & Gấu] Chuyến đò xưa không quên",
@@ -1038,36 +1073,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Chuyến đò xưa không quên",
+      "title": "[3D Thỏ & Gấu] Nhân quả",
       "duration": "00:46",
-      "views": "256.5K",
-      "likes": "27.8K",
+      "views": "151.5K",
+      "likes": "20.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261201202114.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261201202114_poster.jpg",
-      "description": "Cùng Thỏ Đỏ và Gấu Béo ngược dòng ký ức tìm lại chuyến đò xưa đầy ắp những kỷ niệm không thể nào quên. #ChuyenDoXua #ThoDoVaGauBeo #KyNiemXua #DoiSong",
+      "videoUrl": "videos/tho_gau_3d_20261201205620.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201205620_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá bài học nhân quả sâu sắc từ truyện ngắn Tiếng chim trong bão ngay nhé! #ThoDoGauBeo #NhanQua #TruyenNgan #DocTruyenCungBan",
       "relatedProducts": [
         {
-          "title": "Sách truyện ngắn",
+          "title": "Sách truyện ngắn hay",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/hvjp7T"
+          "url": "https://shp.tho-hoantien.com/KpkHsW"
         },
         {
-          "title": "Áo hoodie đỏ",
+          "title": "Tiểu thuyết văn học",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/5ADM55"
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Qozfey"
         },
         {
-          "title": "Mô hình gấu béo",
+          "title": "Sách phát triển bản thân",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/EZbair"
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/EiQq2t"
         }
       ]
     }
