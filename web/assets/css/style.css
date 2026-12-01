@@ -1599,27 +1599,28 @@ body {
 
 .promo-modal-close {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 6px;
+  right: 6px;
   z-index: 2;
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(15, 23, 42, 0.72);
-  color: #fff;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
   font-size: 15px;
+  font-weight: 400;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition: color 0.15s, background 0.15s;
 }
 
 .promo-modal-close:hover {
-  background: rgba(255, 42, 95, 0.9);
-  transform: scale(1.06);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .promo-modal-body {
