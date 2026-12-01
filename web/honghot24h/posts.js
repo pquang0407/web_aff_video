@@ -6,6 +6,106 @@ window.HONGHOT_CONFIG = {
   "brandName": "Hóng Hớt 24H",
   "affiliateUrl": "https://shp.tho-hoantien.com/vtOWH1",
   "posts": {
+    "hh_hongbien_ez_17715": {
+      "id": "hh_hongbien_ez_17715",
+      "title": "Màn lồng tiếng phim bá đạo cười bể bụng không thể nhịn cười",
+      "subtitle": "Xem ngay biểu cảm khó đỡ của thanh niên trong phòng thu âm",
+      "bodyText": "Lồng tiếng phim gì dị 👀",
+      "videoUrl": "media/hh_hongbien_ez_17715.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17715_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17715.mp4",
+          "poster": "media/hh_hongbien_ez_17715_poster.jpg"
+        }
+      ],
+      "date": "01/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17715"
+    },
+    "hh_hongbien_ez_17716": {
+      "id": "hh_hongbien_ez_17716",
+      "title": "Hiện trường vụ việc bất ngờ tại ngõ Chợ Hàng",
+      "subtitle": "Lực lượng chức năng nhanh chóng có mặt xử lý vụ việc khiến dân tình tò mò.",
+      "bodyText": "‼️ Ngõ 303 Chợ Hàng - Hải phòng vừa xảy ra vụ nổ súng. Công an hiện đã phong tỏa hiện trường.",
+      "videoUrl": "media/hh_hongbien_ez_17716_m1.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17716_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17716_m1.mp4",
+          "poster": "media/hh_hongbien_ez_17716_poster.jpg"
+        },
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17716_m2.jpg"
+        },
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17716_m3.jpg"
+        },
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17716_m4.jpg"
+        }
+      ],
+      "date": "01/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17716"
+    },
+    "hh_hongbien_ez_17721": {
+      "id": "hh_hongbien_ez_17721",
+      "title": "Vụ nổ súng kinh hoàng ở Hải Phòng khiến nhiều người bàng hoàng",
+      "subtitle": "Hiện trường vụ việc tại ngõ 303 Chợ Hàng được lực lượng chức năng phong tỏa.",
+      "bodyText": "‼️ Ngõ 303 Chợ Hàng - Hải phòng vừa xảy ra vụ nổ súng. Công an hiện đã phong tỏa hiện trường.",
+      "videoUrl": "media/hh_hongbien_ez_17721.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17721_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17721_m1.jpg"
+        }
+      ],
+      "date": "01/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17721"
+    },
+    "hh_hongbien_ez_17722": {
+      "id": "hh_hongbien_ez_17722",
+      "title": "Hiện trường vụ việc bất ngờ tại ngõ Chợ Hàng",
+      "subtitle": "Cơ quan chức năng đã có mặt để xử lý tình huống phát sinh tại khu vực.",
+      "bodyText": "‼️ Ngõ 303 Chợ Hàng - Hải phòng vừa xảy ra vụ nổ súng. Công an hiện đã phong tỏa hiện trường.",
+      "videoUrl": "media/hh_hongbien_ez_17722.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17722_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17722_m1.jpg"
+        }
+      ],
+      "date": "01/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17722"
+    },
+    "hh_hongbien_ez_17724": {
+      "id": "hh_hongbien_ez_17724",
+      "title": "Cạn ý tưởng pha chế, cái kết nhận lại khiến ai nấy đều cạn lời",
+      "subtitle": "Xem ngay khoảnh khắc dở khóc dở cười khi nhà hết nguyên liệu",
+      "bodyText": "Thèm cafe sữa mà nhà lại hết sữa 😮‍💨",
+      "videoUrl": "media/hh_hongbien_ez_17724.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17724_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17724.mp4",
+          "poster": "media/hh_hongbien_ez_17724_poster.jpg"
+        }
+      ],
+      "date": "01/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17724"
+    },
     "hh_hongbien_ez_17696": {
       "id": "hh_hongbien_ez_17696",
       "title": "Hồ Đền Lừ, Tương Mai, Hà Nội: Các cháu giờ manh động lắm",
