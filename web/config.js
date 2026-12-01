@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261201202114": {
+      "id": "tho_gau_3d_20261201202114",
+      "title": "[3D Thỏ & Gấu] Chuyến đò xưa không quên",
+      "duration": "00:46",
+      "views": "256.5K",
+      "likes": "27.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261201202114.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201202114_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo ngược dòng ký ức tìm lại chuyến đò xưa đầy ắp những kỷ niệm không thể nào quên. #ChuyenDoXua #ThoDoVaGauBeo #KyNiemXua #DoiSong",
+      "relatedProducts": [
+        {
+          "title": "Sách truyện ngắn",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/hvjp7T"
+        },
+        {
+          "title": "Áo hoodie đỏ",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/5ADM55"
+        },
+        {
+          "title": "Mô hình gấu béo",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/EZbair"
+        }
+      ]
+    },
     "tho_gau_3d_20261201195307": {
       "id": "tho_gau_3d_20261201195307",
       "title": "[3D Thỏ & Gấu] Ám ảnh",
@@ -1003,36 +1038,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Ám ảnh",
+      "title": "[3D Thỏ & Gấu] Chuyến đò xưa không quên",
       "duration": "00:46",
-      "views": "329.5K",
-      "likes": "33.8K",
+      "views": "256.5K",
+      "likes": "27.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261201195307.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261201195307_poster.jpg",
-      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá những dư âm sâu sắc và khó quên từ tác phẩm Tiếng chim trong bão. #ÁmẢnh #TiếngChimTrongBão #ThỏĐỏGấuBéo #24hĐờiSống",
+      "videoUrl": "videos/tho_gau_3d_20261201202114.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201202114_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo ngược dòng ký ức tìm lại chuyến đò xưa đầy ắp những kỷ niệm không thể nào quên. #ChuyenDoXua #ThoDoVaGauBeo #KyNiemXua #DoiSong",
       "relatedProducts": [
         {
           "title": "Sách truyện ngắn",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/g1xjZ5"
+          "url": "https://shp.tho-hoantien.com/hvjp7T"
         },
         {
-          "title": "Tiếng chim trong bão",
+          "title": "Áo hoodie đỏ",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/PplcRb"
+          "url": "https://shp.tho-hoantien.com/5ADM55"
         },
         {
-          "title": "Tiểu thuyết văn học",
+          "title": "Mô hình gấu béo",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/XIsJE7"
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/EZbair"
         }
       ]
     }
