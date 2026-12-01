@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261201162924": {
+      "id": "tho_gau_3d_20261201162924",
+      "title": "[3D Thỏ & Gấu] Đón ngày nắng về - Truyện ngắn của La Thị Ánh Hường",
+      "duration": "00:46",
+      "views": "268.5K",
+      "likes": "26.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261201162924.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201162924_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá truyện ngắn Đón ngày nắng về của tác giả La Thị Ánh Hường đầy cảm xúc. #DonNgayNangVe #TruyenNgan #ThoDoGauBeo #LaThiAnhHuong",
+      "relatedProducts": [
+        {
+          "title": "Sách truyện ngắn",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/d9h9ZJ"
+        },
+        {
+          "title": "Tiểu thuyết hay",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/TTV4rL"
+        },
+        {
+          "title": "Đèn ngủ để bàn",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/s5EHI6"
+        }
+      ]
+    },
     "tho_gau_3d_20261201160006": {
       "id": "tho_gau_3d_20261201160006",
       "title": "[3D Thỏ & Gấu] The Art of",
@@ -723,36 +758,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] The Art of",
+      "title": "[3D Thỏ & Gấu] Đón ngày nắng về - Truyện ngắn của La Thị Ánh Hường",
       "duration": "00:46",
-      "views": "242.5K",
-      "likes": "16.8K",
+      "views": "268.5K",
+      "likes": "26.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261201160006.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261201160006_poster.jpg",
-      "description": "Khám phá cuốn sách nghệ thuật The Art of Hàng xóm của tôi Totoro, hé lộ hậu trường đỉnh cao của Studio Ghibli. #TheArtOfTotoro #StudioGhibli #SachHay #HoatHinhNhatBao",
+      "videoUrl": "videos/tho_gau_3d_20261201162924.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201162924_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá truyện ngắn Đón ngày nắng về của tác giả La Thị Ánh Hường đầy cảm xúc. #DonNgayNangVe #TruyenNgan #ThoDoGauBeo #LaThiAnhHuong",
       "relatedProducts": [
         {
-          "title": "Sách The Art of Totoro",
+          "title": "Sách truyện ngắn",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/4N3Z0i"
+          "url": "https://shp.tho-hoantien.com/d9h9ZJ"
         },
         {
-          "title": "Manga Artbook Studio Ghibli",
-          "tag": "Ưu đãi Shopee",
-          "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/usa1vb"
-        },
-        {
-          "title": "Truyện tranh artbook Ghibli",
+          "title": "Tiểu thuyết hay",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/O95fYX"
+          "url": "https://shp.tho-hoantien.com/TTV4rL"
+        },
+        {
+          "title": "Đèn ngủ để bàn",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/s5EHI6"
         }
       ]
     }
