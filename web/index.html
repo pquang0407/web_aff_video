@@ -14,7 +14,7 @@
   <meta property="og:type" content="video.other">
 
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261125">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201">
 </head>
 <body>
 
@@ -240,9 +240,26 @@
 
   </main>
 
+  <!-- Hộp thoại Banner Ưu Đãi Shopee (hiện 1 lần/phiên, nút X đóng bình thường) -->
+  <div id="promoModal" class="promo-modal-backdrop" role="dialog" aria-modal="true" aria-label="Ưu đãi mua sắm Shopee" style="display:none;">
+    <div class="promo-modal-card">
+      <button type="button" id="promoModalClose" class="promo-modal-close" aria-label="Đóng thông báo" title="Đóng">×</button>
+      <a id="promoModalLink" class="promo-modal-body" href="https://shopee.vn/flash_sale" target="_blank" rel="noopener noreferrer">
+        <div class="promo-modal-visual">
+          <div class="promo-badge-top">ƯU ĐÃI HÔM NAY</div>
+          <div class="promo-visual-title">Săn Deal Giảm Giá Trên Shopee</div>
+          <div class="promo-visual-sub">Freeship 0Đ • Mã giảm giá toàn sàn mỗi ngày</div>
+        </div>
+        <div class="promo-modal-footer">
+          <span class="promo-modal-cta">Xem ưu đãi Shopee ngay</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="config.js"></script>
   <script src="assets/js/deeplink.js"></script>
-  <script src="assets/js/app.js?v=20261125e"></script>
+  <script src="assets/js/app.js?v=20261201"></script>
 </body>
 </html>
