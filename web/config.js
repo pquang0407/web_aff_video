@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261201192352": {
+      "id": "tho_gau_3d_20261201192352",
+      "title": "[3D Thỏ & Gấu] Mùa hè mát mẻ",
+      "duration": "00:46",
+      "views": "229.5K",
+      "likes": "34.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261201192352.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201192352_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo tận hưởng không gian mùa hè mát mẻ qua truyện ngắn Tiếng chim trong bão cực kỳ thú vị! #MuaHeMatMe #ThoDoGauBeo #TruyenNgan #24HDoiSong",
+      "relatedProducts": [
+        {
+          "title": "Quạt tích điện mini",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/herVjX"
+        },
+        {
+          "title": "Bình giữ nhiệt",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Mcc63g"
+        },
+        {
+          "title": "Áo chống nắng nam",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/DY9YOD"
+        }
+      ]
+    },
     "tho_gau_3d_20261201185628": {
       "id": "tho_gau_3d_20261201185628",
       "title": "[3D Thỏ & Gấu] Nuôi má",
@@ -933,36 +968,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Nuôi má",
+      "title": "[3D Thỏ & Gấu] Mùa hè mát mẻ",
       "duration": "00:46",
-      "views": "156.5K",
-      "likes": "13.8K",
+      "views": "229.5K",
+      "likes": "34.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261201185628.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261201185628_poster.jpg",
-      "description": "Lắng đọng cùng câu chuyện đầy cảm xúc trong truyện ngắn Tiếng chim trong bão. #NuôiMá #TiếngChimTrongBão #ĐờiSống #TruyệnHay",
+      "videoUrl": "videos/tho_gau_3d_20261201192352.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201192352_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo tận hưởng không gian mùa hè mát mẻ qua truyện ngắn Tiếng chim trong bão cực kỳ thú vị! #MuaHeMatMe #ThoDoGauBeo #TruyenNgan #24HDoiSong",
       "relatedProducts": [
         {
-          "title": "Sách truyện ngắn",
+          "title": "Quạt tích điện mini",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/Y0fjYe"
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/herVjX"
         },
         {
-          "title": "Tiểu thuyết hay",
+          "title": "Bình giữ nhiệt",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/1hWVWY"
+          "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Mcc63g"
         },
         {
-          "title": "Quà tặng ý nghĩa",
+          "title": "Áo chống nắng nam",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/DM9MAn"
+          "url": "https://shp.tho-hoantien.com/DY9YOD"
         }
       ]
     }
