@@ -432,7 +432,17 @@ def publish_photo_with_auto_comment(
     và tự động bình luận link https://tho-news.com/honghot24h/?p=... ngay bên dưới.
     Dùng riêng cho luồng Hóng Hớt 24H (tách biệt với Thỏ & Gấu 3D).
     """
-    page = get_selected_page(page_id)
+    page_cfg = get_page_config()
+    pages = page_cfg.get("pages", [])
+    target_page_id = page_id or page_cfg.get("selected_page_id")
+    page = None
+    for p in pages:
+        if str(p.get("id")) == str(target_page_id):
+            page = p
+            break
+    if not page and pages:
+        page = pages[0]
+
     if not page or not page.get("access_token"):
         return {
             "ok": False,
