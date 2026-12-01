@@ -7,6 +7,7 @@ HONGHOT_SERVICE.PY - Quản lý luồng đăng bài riêng cho Hóng Hớt 24H (
 - Hỗ trợ Auto-Scheduler 24/7 theo khung giờ vàng riêng
 """
 
+import json
 import logging
 import sys
 import time
@@ -14,17 +15,55 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-import config
-import fb_service
+SOCIAL_DIR = Path(__file__).resolve().parent
+AUTOMATION_DIR = SOCIAL_DIR.parent
+BASE_DIR = AUTOMATION_DIR.parent
+DATA_DIR = SOCIAL_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-AUTOMATION_DIR = Path(__file__).resolve().parent.parent
 if str(AUTOMATION_DIR) not in sys.path:
     sys.path.insert(0, str(AUTOMATION_DIR))
 import honghot24h_importer
 
 logger = logging.getLogger("HongHotService")
 
-HONGHOT_CONFIG_FILE = config.DATA_DIR / "honghot_config.json"
+HONGHOT_CONFIG_FILE = DATA_DIR / "honghot_config.json"
+
+
+def _load_json_file(path: Path, default: Dict[str, Any]) -> Dict[str, Any]:
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return dict(default)
+
+
+def _save_json_file(path: Path, data: Dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _load_fb_service():
+    """Tải fb_service an toàn mà không đụng tên module 'config' của 1_telegram_collector"""
+    import importlib.util
+    if str(SOCIAL_DIR) not in sys.path:
+        sys.path.insert(0, str(SOCIAL_DIR))
+    old_cfg = sys.modules.get("config")
+    # Nếu sys.modules['config'] đang là của 1_telegram_collector (thiếu DATA_DIR), tạm nạp config của 4_social_poster
+    if old_cfg is None or not hasattr(old_cfg, "DATA_DIR"):
+        spec = importlib.util.spec_from_file_location("social_poster_config", SOCIAL_DIR / "config.py")
+        sp_cfg = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sp_cfg)
+        sys.modules["config"] = sp_cfg
+        try:
+            import fb_service
+            return fb_service
+        finally:
+            if old_cfg is not None:
+                sys.modules["config"] = old_cfg
+    import fb_service
+    return fb_service
 
 
 def get_honghot_config() -> Dict[str, Any]:
@@ -37,7 +76,7 @@ def get_honghot_config() -> Dict[str, Any]:
         "last_auto_run": "",
         "posted_post_ids": {},
     }
-    cfg = config.load_json(HONGHOT_CONFIG_FILE, default_cfg)
+    cfg = _load_json_file(HONGHOT_CONFIG_FILE, default_cfg)
     for k, v in default_cfg.items():
         if k not in cfg:
             cfg[k] = v
@@ -62,13 +101,14 @@ def save_honghot_config(updates: Dict[str, Any]) -> Dict[str, Any]:
         cfg["last_auto_run"] = str(updates["last_auto_run"])
     if "posted_post_ids" in updates and isinstance(updates["posted_post_ids"], dict):
         cfg["posted_post_ids"] = updates["posted_post_ids"]
-    config.save_json(HONGHOT_CONFIG_FILE, cfg)
+    _save_json_file(HONGHOT_CONFIG_FILE, cfg)
     return cfg
 
 
 def _pick_next_hh_page_id(cfg: Dict[str, Any]) -> Optional[str]:
     sel_ids = cfg.get("selected_page_ids") or []
     if not sel_ids:
+        fb_service = _load_fb_service()
         return fb_service.pick_next_round_robin_page_id()
     cursor = int(cfg.get("rr_cursor", 0)) % len(sel_ids)
     chosen = sel_ids[cursor]
@@ -111,11 +151,12 @@ def post_single_honghot_to_fb(
         }
 
     target_pid = (page_id or "").strip() or _pick_next_hh_page_id(cfg)
-    poster_path = config.BASE_DIR / "web" / "honghot24h" / "media" / f"{post_id}_poster.jpg"
+    poster_path = BASE_DIR / "web" / "honghot24h" / "media" / f"{post_id}_poster.jpg"
     web_url = f"https://tho-news.com/honghot24h/?p={post_id}"
     cmt_tpl = cfg.get("comment_template") or "Xem trọn vẹn đoạn clip tại đây: {url}"
     comment_text = cmt_tpl.replace("{url}", web_url)
 
+    fb_service = _load_fb_service()
     fb_res = fb_service.publish_photo_with_auto_comment(
         photo_path=poster_path,
         caption=post.get("title", ""),
