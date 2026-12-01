@@ -122,8 +122,19 @@ async def handle_callback_query(update: Update, context: ContextTypes.DEFAULT_TY
             "• Quét Gemini Vision tự che mờ vùng 18+/máu me/vũ khí\n"
             "• Đẩy thẳng lên <code>tho-news.com/honghot24h</code> & đưa vào Queue tự động đăng!"
         )
-        res_text, kb = await asyncio.to_thread(_run_honghot_import_and_push, "hongbien_ez", 5)
-        await safe_edit_message_text(query, text=res_text, reply_markup=kb)
+        try:
+            res_text, kb = await asyncio.to_thread(_run_honghot_import_and_push, "hongbien_ez", 5)
+            await safe_edit_message_text(query, text=res_text, reply_markup=kb)
+        except Exception as hh_err:
+            import html as _html
+            logger.error(f"Lỗi kéo clip Hóng Hớt 24H: {hh_err}")
+            await safe_edit_message_text(
+                query,
+                text=f"❌ <b>Lỗi kéo clip Hóng Hớt 24H:</b> <code>{_html.escape(str(hh_err)[:300])}</code>",
+                reply_markup=InlineKeyboardMarkup([
+                    [InlineKeyboardButton("🏠 Về Bảng Điều Khiển", callback_data="cmd_back_home", style="primary")]
+                ])
+            )
 
     elif data == "cmd_hh_post_batch":
         await safe_edit_message_text(
@@ -131,8 +142,19 @@ async def handle_callback_query(update: Update, context: ContextTypes.DEFAULT_TY
             "🚀 <b>Đang bắn đồng loạt các bài Hóng Hớt 24H KHÁC NHAU cho các Fanpage đã chọn...</b>\n"
             "<i>Mỗi Page 1 bài riêng (0% trùng), tự động thả comment đúng link ID video!</i>"
         )
-        res_text, kb = await asyncio.to_thread(_run_honghot_batch_post)
-        await safe_edit_message_text(query, text=res_text, reply_markup=kb)
+        try:
+            res_text, kb = await asyncio.to_thread(_run_honghot_batch_post)
+            await safe_edit_message_text(query, text=res_text, reply_markup=kb)
+        except Exception as hh_err:
+            import html as _html
+            logger.error(f"Lỗi đăng đồng loạt Hóng Hớt 24H: {hh_err}")
+            await safe_edit_message_text(
+                query,
+                text=f"❌ <b>Lỗi đăng đồng loạt:</b> <code>{_html.escape(str(hh_err)[:300])}</code>",
+                reply_markup=InlineKeyboardMarkup([
+                    [InlineKeyboardButton("🏠 Về Bảng Điều Khiển", callback_data="cmd_back_home", style="primary")]
+                ])
+            )
 
     elif data == "cmd_view_social":
         stats = get_video_stats()
@@ -736,10 +758,10 @@ async def queue_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 def _git_push_honghot() -> bool:
     try:
-        subprocess.run(["git", "add", "web/honghot24h/"], cwd=str(ROOT_DIR), check=False)
-        subprocess.run(["git", "commit", "-m", "Auto-sync honghot24h clips from Telegram Bot"], cwd=str(ROOT_DIR), check=False)
-        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(ROOT_DIR), check=False)
-        pr = subprocess.run(["git", "push", "origin", "main"], cwd=str(ROOT_DIR), check=False)
+        subprocess.run(["git", "add", "web/honghot24h/"], cwd=str(ROOT_DIR), check=False, timeout=20)
+        subprocess.run(["git", "commit", "-m", "Auto-sync honghot24h clips from Telegram Bot"], cwd=str(ROOT_DIR), check=False, timeout=20)
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(ROOT_DIR), check=False, timeout=30)
+        pr = subprocess.run(["git", "push", "origin", "main"], cwd=str(ROOT_DIR), check=False, timeout=45)
         return pr.returncode == 0
     except Exception:
         return False
@@ -787,17 +809,19 @@ def _build_honghot_tg_panel():
 
 
 def _run_honghot_import_and_push(channel: str = "hongbien_ez", limit: int = 5):
+    import html as _html
     imp, _ = _load_hh_modules()
     items = imp.scrape_telegram_channel(channel, limit=limit)
     pushed = _git_push_honghot() if items else False
     if items:
         lines = [
-            f"✅ <b>ĐÃ KÉO THÀNH CÔNG {len(items)} CLIP TỪ @{channel}!</b>",
+            f"✅ <b>ĐÃ KÉO THÀNH CÔNG {len(items)} CLIP TỪ @{_html.escape(channel)}!</b>",
             "━━━━━━━━━━━━━━━━━━━━━━━━━━",
         ]
         for idx, it in enumerate(items, start=1):
+            safe_title = _html.escape(str(it.get("title", ""))[:65])
             lines.append(
-                f"{idx}. <b>{it.get('title', '')[:65]}</b>\n"
+                f"{idx}. <b>{safe_title}</b>\n"
                 f"   🛡️ Che mờ: {it.get('censored_regions', 0)} vùng • {it.get('web_url', '')}"
             )
         lines.append(
