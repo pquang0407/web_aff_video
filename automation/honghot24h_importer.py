@@ -337,15 +337,26 @@ def save_posts_db_and_js(db: Dict[str, Any]) -> None:
     POSTS_JS_PATH.write_text(js_content, encoding="utf-8")
 
 
-def upsert_post(post_id: str, title: str, subtitle: str, category: str = "Đời sống", source_post: str = "") -> Dict[str, Any]:
+def upsert_post(
+    post_id: str,
+    title: str,
+    subtitle: str,
+    category: str = "Đời sống",
+    source_post: str = "",
+    media_items: Optional[List[Dict[str, str]]] = None,
+    body_text: str = "",
+) -> Dict[str, Any]:
     db = load_posts_db()
     posts = db.setdefault("posts", {})
+    first_vid = next((m["url"] for m in (media_items or []) if m.get("type") == "video"), f"media/{post_id}.mp4")
     entry = {
         "id": post_id,
         "title": title,
         "subtitle": subtitle,
-        "videoUrl": f"media/{post_id}.mp4",
+        "bodyText": body_text,
+        "videoUrl": first_vid,
         "posterUrl": f"media/{post_id}_poster.jpg",
+        "mediaItems": media_items or [{"type": "video", "url": f"media/{post_id}.mp4", "poster": f"media/{post_id}_poster.jpg"}],
         "date": datetime.now().strftime("%d/%m/%Y"),
         "category": category,
         "source": source_post,
@@ -360,8 +371,53 @@ def upsert_post(post_id: str, title: str, subtitle: str, category: str = "Đời
     return entry
 
 
+def _extract_ordered_media_sources(msg) -> List[Dict[str, str]]:
+    """
+    Trích xuất TOÀN BỘ video & ảnh trong 1 bài đăng Telegram (bao gồm album nhiều video + ảnh)
+    theo đúng thứ tự từ trên xuống dưới.
+    """
+    sources: List[Dict[str, str]] = []
+    seen = set()
+    # Duyệt theo đúng thứ tự DOM trong bài viết
+    for el in msg.select("video, a.tgme_widget_message_photo_wrap"):
+        if el.name == "video":
+            src = (el.get("src") or "").strip()
+            if src and src not in seen:
+                seen.add(src)
+                sources.append({"type": "video", "src": src})
+        else:
+            style = el.get("style") or ""
+            m = re.search(r"background-image:\s*url\(['\"]?(https?://[^'\")]+)['\"]?\)", style)
+            if m:
+                src = m.group(1).strip()
+                if src and src not in seen:
+                    seen.add(src)
+                    sources.append({"type": "image", "src": src})
+    return sources
+
+
+def _fast_optimize_mp4(raw_mp4: Path, out_mp4: Path) -> None:
+    raw_size_mb = raw_mp4.stat().st_size / (1024 * 1024)
+    if raw_size_mb <= 10.0:
+        r_fast = subprocess.run(
+            ["ffmpeg", "-y", "-i", str(raw_mp4), "-c", "copy", "-movflags", "+faststart", str(out_mp4)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        if r_fast.returncode == 0 and out_mp4.exists() and out_mp4.stat().st_size >= 1000:
+            return
+    subprocess.run([
+        "ffmpeg", "-y", "-i", str(raw_mp4),
+        "-vf", "scale='min(720,iw)':-2",
+        "-c:v", "libx264", "-preset", "ultrafast", "-threads", "1", "-crf", "27",
+        "-maxrate", "1200k", "-bufsize", "2400k",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+        "-c:a", "aac", "-b:a", "128k",
+        str(out_mp4),
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def scrape_telegram_channel(channel: str, limit: int = 3) -> List[Dict[str, Any]]:
-    """Cào các bài đăng có video tải được trực tiếp từ https://t.me/s/<channel>"""
+    """Cào bài đăng từ https://t.me/s/<channel>, lấy trọn bộ tất cả video + ảnh trong bài theo đúng thứ tự"""
     channel_clean = channel.strip().lstrip("@").split("/")[-1]
     url = f"https://t.me/s/{channel_clean}"
     logger.info(f"Đang quét kênh Telegram công khai: {url}")
@@ -385,10 +441,9 @@ def scrape_telegram_channel(channel: str, limit: int = 3) -> List[Dict[str, Any]
         if post_id in existing_ids:
             continue
 
-        video_tag = msg.select_one("video")
-        if not video_tag or not video_tag.get("src"):
+        media_sources = _extract_ordered_media_sources(msg)
+        if not media_sources:
             continue
-        video_src = video_tag.get("src")
 
         text_el = msg.select_one(".tgme_widget_message_text")
         raw_text = text_el.get_text(" ", strip=True) if text_el else ""
@@ -397,38 +452,95 @@ def scrape_telegram_channel(channel: str, limit: int = 3) -> List[Dict[str, Any]
             continue
 
         title, subtitle = clean_caption_for_fb(raw_text)
-        tmp_mp4 = MEDIA_DIR / f"{post_id}_src.mp4"
-        try:
-            logger.info(f"📥 Đang tải clip {data_post}: {title[:60]}...")
-            vr = requests.get(video_src, headers={"User-Agent": "Mozilla/5.0"}, timeout=60, stream=True)
-            vr.raise_for_status()
-            with open(tmp_mp4, "wb") as f:
-                for chunk in vr.iter_content(chunk_size=65536):
-                    if chunk:
-                        f.write(chunk)
+        body_clean = sanitize_fb_trigger_words(re.sub(r"https?://\S+|@\w+", "", raw_text).strip())
+        media_items: List[Dict[str, str]] = []
+        created_files: List[Path] = []
+        poster_raw_path = MEDIA_DIR / f"{post_id}_raw.jpg"
+        poster_final_path = MEDIA_DIR / f"{post_id}_poster.jpg"
 
-            web_mp4, poster_jpg, censored_n, blocked, reason, ai_title, ai_sub = optimize_video_and_poster(
-                tmp_mp4, post_id, raw_caption=raw_text
-            )
-            if tmp_mp4.exists():
-                tmp_mp4.unlink()
-            if blocked:
-                logger.warning(f"⛔ Gemini Vision chặn bài {data_post}: {reason}")
+        try:
+            logger.info(f"📥 Đang tải {len(media_sources)} media của {data_post}: {title[:60]}...")
+            for idx, msrc in enumerate(media_sources, start=1):
+                if msrc["type"] == "video":
+                    tmp_v = MEDIA_DIR / f"{post_id}_m{idx}_src.mp4"
+                    out_v = MEDIA_DIR / f"{post_id}_m{idx}.mp4" if len(media_sources) > 1 else MEDIA_DIR / f"{post_id}.mp4"
+                    vr = requests.get(msrc["src"], headers={"User-Agent": "Mozilla/5.0"}, timeout=60, stream=True)
+                    vr.raise_for_status()
+                    with open(tmp_v, "wb") as f:
+                        for chunk in vr.iter_content(chunk_size=65536):
+                            if chunk:
+                                f.write(chunk)
+                    _fast_optimize_mp4(tmp_v, out_v)
+                    if tmp_v.exists():
+                        tmp_v.unlink()
+                    created_files.append(out_v)
+                    # Cắt poster cho video đầu tiên (nếu chưa có poster_raw_path)
+                    if not poster_raw_path.exists():
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-ss", "00:00:02.0", "-i", str(out_v), "-vframes", "1", "-q:v", "2", str(poster_raw_path)],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                        )
+                        if not poster_raw_path.exists() or poster_raw_path.stat().st_size < 1000:
+                            subprocess.run(
+                                ["ffmpeg", "-y", "-ss", "00:00:00.5", "-i", str(out_v), "-vframes", "1", "-q:v", "2", str(poster_raw_path)],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                            )
+                    media_items.append({"type": "video", "url": f"media/{out_v.name}"})
+                else:
+                    out_img = MEDIA_DIR / f"{post_id}_m{idx}.jpg"
+                    ir = requests.get(msrc["src"], headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+                    ir.raise_for_status()
+                    out_img.write_bytes(ir.content)
+                    created_files.append(out_img)
+                    if not poster_raw_path.exists():
+                        poster_raw_path.write_bytes(ir.content)
+                    media_items.append({"type": "image", "url": f"media/{out_img.name}"})
+
+            if not media_items or not poster_raw_path.exists():
                 continue
 
-            final_title = sanitize_fb_trigger_words(ai_title or title)
-            final_sub = sanitize_fb_trigger_words(ai_sub or subtitle)
-            entry = upsert_post(post_id, final_title, final_sub, category="Đời sống", source_post=f"https://t.me/{data_post}")
+            # Quét Gemini Vision 2-trong-1 trên poster đại diện (che mờ 18+ & biến tấu tiêu đề riêng)
+            vision = detect_sensitive_regions_gemini(poster_raw_path, raw_caption=raw_text)
+            if vision.get("block"):
+                logger.warning(f"⛔ Gemini Vision chặn bài {data_post}: {vision.get('reason', '')}")
+                for cf in created_files + [poster_raw_path, poster_final_path]:
+                    if cf.exists():
+                        cf.unlink()
+                continue
+
+            censored_n = apply_blur_censor(poster_raw_path, poster_final_path, vision.get("boxes", []))
+            if poster_raw_path.exists():
+                poster_raw_path.unlink()
+
+            # Gán poster đã che mờ cho video đầu tiên trong media_items
+            for mi in media_items:
+                if mi["type"] == "video":
+                    mi["poster"] = f"media/{poster_final_path.name}"
+                    break
+
+            final_title = sanitize_fb_trigger_words(vision.get("rewritten_title") or title)
+            final_sub = sanitize_fb_trigger_words(vision.get("rewritten_subtitle") or subtitle)
+            entry = upsert_post(
+                post_id,
+                final_title,
+                final_sub,
+                category="Đời sống",
+                source_post=f"https://t.me/{data_post}",
+                media_items=media_items,
+                body_text=body_clean[:600],
+            )
             entry["censored_regions"] = censored_n
+            entry["media_count"] = len(media_items)
             entry["web_url"] = f"{PUBLIC_BASE_URL}/?p={post_id}"
             imported.append(entry)
             logger.info(
-                f"✅ Đã nhập '{post_id}' (che mờ {censored_n} vùng nhạy cảm) -> {entry['web_url']}"
+                f"✅ Đã nhập '{post_id}' ({len(media_items)} media, che mờ {censored_n} vùng) -> {entry['web_url']}"
             )
         except Exception as e:
             logger.error(f"Lỗi xử lý {data_post}: {e}")
-            if tmp_mp4.exists():
-                tmp_mp4.unlink()
+            for cf in created_files + [poster_raw_path, poster_final_path]:
+                if cf.exists():
+                    cf.unlink()
 
     return imported
 

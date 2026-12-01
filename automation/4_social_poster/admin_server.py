@@ -458,9 +458,9 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
                 if post_id in posts:
                     del posts[post_id]
                     honghot24h_importer.save_posts_db_and_js(db)
-                for ext in (".mp4", "_poster.jpg"):
-                    f = config.BASE_DIR / "web" / "honghot24h" / "media" / f"{post_id}{ext}"
-                    if f.exists():
+                media_root = config.BASE_DIR / "web" / "honghot24h" / "media"
+                for f in media_root.glob(f"{post_id}*"):
+                    if f.is_file():
                         f.unlink()
                 try:
                     subprocess.run(["git", "add", "-A", "web/honghot24h/"], cwd=str(config.BASE_DIR), check=False)
