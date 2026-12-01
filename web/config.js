@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261201185628": {
+      "id": "tho_gau_3d_20261201185628",
+      "title": "[3D Thỏ & Gấu] Nuôi má",
+      "duration": "00:46",
+      "views": "156.5K",
+      "likes": "13.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261201185628.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201185628_poster.jpg",
+      "description": "Lắng đọng cùng câu chuyện đầy cảm xúc trong truyện ngắn Tiếng chim trong bão. #NuôiMá #TiếngChimTrongBão #ĐờiSống #TruyệnHay",
+      "relatedProducts": [
+        {
+          "title": "Sách truyện ngắn",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Y0fjYe"
+        },
+        {
+          "title": "Tiểu thuyết hay",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/1hWVWY"
+        },
+        {
+          "title": "Quà tặng ý nghĩa",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/DM9MAn"
+        }
+      ]
+    },
     "tho_gau_3d_20261201182736": {
       "id": "tho_gau_3d_20261201182736",
       "title": "[3D Thỏ & Gấu] Bức tường màu xanh",
@@ -898,36 +933,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Bức tường màu xanh",
+      "title": "[3D Thỏ & Gấu] Nuôi má",
       "duration": "00:46",
-      "views": "301.5K",
-      "likes": "21.8K",
+      "views": "156.5K",
+      "likes": "13.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261201182736.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261201182736_poster.jpg",
-      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá câu chuyện cảm động phía sau bức tường màu xanh trong truyện ngắn Nuôi má. #BucTuongMauXanh #NuoiMa #TruyenNgan #24HDoiSong",
+      "videoUrl": "videos/tho_gau_3d_20261201185628.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201185628_poster.jpg",
+      "description": "Lắng đọng cùng câu chuyện đầy cảm xúc trong truyện ngắn Tiếng chim trong bão. #NuôiMá #TiếngChimTrongBão #ĐờiSống #TruyệnHay",
       "relatedProducts": [
         {
-          "title": "Sách truyện ngắn hay",
+          "title": "Sách truyện ngắn",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/z4ySpF"
+          "url": "https://shp.tho-hoantien.com/Y0fjYe"
         },
         {
-          "title": "Tiểu thuyết đời sống",
+          "title": "Tiểu thuyết hay",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/gFfuYr"
+          "url": "https://shp.tho-hoantien.com/1hWVWY"
         },
         {
           "title": "Quà tặng ý nghĩa",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/9etKGv"
+          "url": "https://shp.tho-hoantien.com/DM9MAn"
         }
       ]
     }
