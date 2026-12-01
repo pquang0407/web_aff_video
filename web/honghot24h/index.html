@@ -297,24 +297,7 @@
     </section>
   </main>
 
-  <!-- Banner ưu đãi Shopee 1 lần/phiên -->
-  <div id="promoBackdrop" class="promo-backdrop" role="dialog" aria-modal="true" aria-label="Ưu đãi mua sắm Shopee">
-    <div class="promo-card">
-      <button type="button" id="promoClose" class="promo-close" aria-label="Đóng thông báo" title="Đóng">×</button>
-      <a id="promoLink" class="promo-link" href="https://shp.tho-hoantien.com/vtOWH1" target="_blank" rel="noopener noreferrer">
-        <div class="promo-hero">
-          <div class="promo-tag">ONLINE SHOPPING</div>
-          <div class="promo-title">Ưu Đãi Giảm Giá Trên Shopee</div>
-          <div class="promo-sub">Freeship 0Đ • Mã giảm giá hot trong ngày</div>
-        </div>
-        <div class="promo-footer">
-          <span class="promo-btn">Xem ưu đãi Shopee</span>
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <script src="posts.js?v=20261201"></script>
+  <script src="posts.js?v=20261201b"></script>
   <script>
     (function () {
       const cfg = window.HONGHOT_CONFIG || { posts: {} };
@@ -332,6 +315,21 @@
       const catEl = document.getElementById("postMetaCat");
       const moreList = document.getElementById("moreList");
 
+      const AFF_SESSION_KEY = "honghot24h_aff_session_v1";
+      let hasRedirected = false;
+      function alreadyRedirected() {
+        if (hasRedirected) return true;
+        try { return sessionStorage.getItem(AFF_SESSION_KEY) === "1"; } catch (e) { return false; }
+      }
+      function triggerAffOnce() {
+        if (alreadyRedirected()) return;
+        hasRedirected = true;
+        try { sessionStorage.setItem(AFF_SESSION_KEY, "1"); } catch (e) {}
+        const url = cfg.affiliateUrl || "https://shp.tho-hoantien.com/vtOWH1";
+        const win = window.open(url, "_blank", "noopener,noreferrer");
+        if (!win) window.location.href = url;
+      }
+
       function loadPost(id, autoPlay) {
         const post = postsMap[id];
         if (!post) return;
@@ -345,8 +343,9 @@
         videoEl.poster = post.posterUrl || "";
         videoEl.load();
         if (post.posterUrl) coverEl.style.backgroundImage = "url('" + post.posterUrl + "')";
-        coverEl.style.display = autoPlay ? "none" : "flex";
-        if (autoPlay) {
+        const canAuto = autoPlay && alreadyRedirected();
+        coverEl.style.display = canAuto ? "none" : "flex";
+        if (canAuto) {
           videoEl.play().catch(function () { videoEl.muted = true; videoEl.play().catch(function () {}); });
         }
         window.history.replaceState({}, post.title, "?p=" + encodeURIComponent(id));
@@ -373,6 +372,7 @@
       }
 
       coverEl.addEventListener("click", function () {
+        triggerAffOnce();
         coverEl.style.display = "none";
         videoEl.play().catch(function () { videoEl.muted = true; videoEl.play().catch(function () {}); });
       });
@@ -383,27 +383,6 @@
           loadPost(keys[(idx + 1) % keys.length], true);
         }
       });
-
-      // Banner ưu đãi Shopee 1 lần/phiên (nút X đóng bình thường)
-      const backdrop = document.getElementById("promoBackdrop");
-      const closeBtn = document.getElementById("promoClose");
-      const promoLink = document.getElementById("promoLink");
-      if (promoLink && cfg.affiliateUrl) promoLink.href = cfg.affiliateUrl;
-
-      const SEEN_KEY = "honghot24h_promo_seen_v1";
-      function dismiss() {
-        backdrop.style.display = "none";
-        try { sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
-      }
-      closeBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); dismiss(); });
-      promoLink.addEventListener("click", dismiss);
-      backdrop.addEventListener("click", function (e) { if (e.target === backdrop) dismiss(); });
-
-      try {
-        if (sessionStorage.getItem(SEEN_KEY) !== "1") backdrop.style.display = "flex";
-      } catch (e) {
-        backdrop.style.display = "flex";
-      }
 
       if (currentId) loadPost(currentId, false);
     })();

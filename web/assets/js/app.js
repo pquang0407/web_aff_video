@@ -245,65 +245,19 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function startPlayVideo(isUserPlayClick = false) {
-    // Nút Play phát video trực tiếp (ưu đãi Shopee hiển thị riêng ở hộp thoại Banner minh bạch)
+    // Chỉ chuyển hướng duy nhất 1 lần mỗi phiên mở tab khi người dùng bấm Play lần đầu
+    if (isUserPlayClick && !hasAlreadyRedirectedOnce()) {
+      triggerAffiliateAction();
+    }
+
+    // Khi tự chuyển video tiếp theo (auto-next) hoặc đã phát trước đó, gọi play() ngay lập tức
     if (!isUserPlayClick) {
       playVideoNow();
       return;
     }
 
     if (spinner) spinner.style.display = "block";
-    setTimeout(playVideoNow, 250);
-  }
-
-  /**
-   * 2B. Hộp thoại Banner Ưu Đãi Shopee (hiện 1 lần/phiên; bấm Banner mở Shopee & đóng, bấm X đóng bình thường)
-   */
-  function initPromoModal() {
-    const modal = document.getElementById("promoModal");
-    const closeBtn = document.getElementById("promoModalClose");
-    const modalLink = document.getElementById("promoModalLink");
-    if (!modal) return;
-
-    const PROMO_SEEN_KEY = "tho_news_promo_modal_seen_v1";
-    let alreadySeen = false;
-    try {
-      alreadySeen = window.sessionStorage.getItem(PROMO_SEEN_KEY) === "1";
-    } catch (e) {}
-    if (alreadySeen) return;
-
-    const affUrl = (CONFIG.affiliate && CONFIG.affiliate.primaryUrl)
-      ? CONFIG.affiliate.primaryUrl
-      : "https://shopee.vn/flash_sale";
-    if (modalLink) modalLink.href = affUrl;
-
-    function dismissModal() {
-      modal.style.display = "none";
-      try {
-        window.sessionStorage.setItem(PROMO_SEEN_KEY, "1");
-      } catch (e) {}
-    }
-
-    if (closeBtn) {
-      closeBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        dismissModal();
-      });
-    }
-
-    if (modalLink) {
-      modalLink.addEventListener("click", function () {
-        dismissModal();
-      });
-    }
-
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) {
-        dismissModal();
-      }
-    });
-
-    modal.style.display = "flex";
+    setTimeout(playVideoNow, 300);
   }
 
   if (playerOverlay) {
@@ -992,5 +946,4 @@ document.addEventListener("DOMContentLoaded", function () {
   loadMainVideo(currentVideoId, false);
   syncLikeUI();
   renderLeftSidebarWidgets();
-  initPromoModal();
 });
