@@ -98,31 +98,69 @@ def clean_caption_for_fb(raw_text: str) -> Tuple[str, str]:
     return title, subtitle
 
 
-def detect_sensitive_regions_gemini(image_path: Path) -> Dict[str, Any]:
+def sanitize_fb_trigger_words(text: str) -> str:
+    """Bộ lọc dự phòng thay thế mềm các từ khóa dễ bị Facebook bóp reach / kiểm duyệt"""
+    replacements = [
+        (r"\bhành hung\b", "tác động vật lý"),
+        (r"\bđánh nhau\b", "xô xát"),
+        (r"\bđâm chém\b", "va chạm căng thẳng"),
+        (r"\bdao kéo\b", "🔪✂️"),
+        (r"\bcon dao\b", "🔪"),
+        (r"\bdao\b", "🔪"),
+        (r"\bkéo\b", "✂️"),
+        (r"\bmáu me\b", "🩸"),
+        (r"\bmáu\b", "🩸"),
+        (r"\btử vong\b", "không qua khỏi"),
+        (r"\bchết\b", "ra đi"),
+        (r"\bđau lòng\b", "đ@u lòng"),
+        (r"\btrộm cắp\b", "cầm nhầm"),
+        (r"\băn trộm\b", "cầm nhầm"),
+        (r"\btrộm\b", "kẻ gian"),
+        (r"\bTNGT\b", "Va chạm giao thông"),
+        (r"\btai nạn\b", "va chạm"),
+    ]
+    out = text or ""
+    for pat, rep in replacements:
+        out = re.sub(pat, rep, out, flags=re.IGNORECASE)
+    return out
+
+
+def detect_sensitive_regions_gemini(image_path: Path, raw_caption: str = "") -> Dict[str, Any]:
     """
-    Dùng Gemini Vision phát hiện vùng nhạy cảm / 18+ / máu me / dao kéo / vũ khí trên ảnh thumbnail.
-    Trả về: {"block": bool, "reason": str, "boxes": [[ymin, xmin, ymax, xmax], ...]} (tọa độ 0..1000)
+    Gộp 2 trong 1 (chỉ tốn đúng 1 request Gemini Flash-Lite/clip):
+    1) Soi ảnh phát hiện & trả tọa độ làm mờ vùng nhạy cảm / 18+ / máu me / dao kéo / vũ khí.
+    2) Biến tấu viết lại tiêu đề (rewritten_title) + mô tả phụ (rewritten_subtitle) mang chất riêng,
+       tự động né từ khóa nhạy cảm của Facebook (thay dao/kéo/máu/bộ phận cơ thể bằng icon hoặc cách nói mềm).
     """
     api_key = load_gemini_key()
     if not api_key:
         logger.warning("Thiếu GEMINI_API_KEY, bỏ qua bước quét Vision AI.")
-        return {"block": False, "reason": "", "boxes": []}
+        return {"block": False, "reason": "", "boxes": [], "rewritten_title": "", "rewritten_subtitle": ""}
 
     img_b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
     prompt = (
-        "Bạn là hệ thống kiểm duyệt ảnh thumbnail chuẩn an toàn Facebook/Meta.\n"
-        "Hãy kiểm tra ảnh này và tìm TẤT CẢ các vùng cần làm mờ (che) để tránh vi phạm chính sách 18+/bạo lực/nhạy cảm:\n"
+        "Bạn là biên tập viên kiêm hệ thống kiểm duyệt ảnh chuẩn an toàn Facebook/Meta.\n"
+        f"Caption gốc từ nguồn Telegram: \"{raw_caption[:350]}\"\n\n"
+        "NHIỆM VỤ 1 — KIỂM DUYỆT ẢNH THUMBNAIL:\n"
+        "Tìm TẤT CẢ các vùng cần làm mờ (che) để tránh vi phạm chính sách 18+/bạo lực/nhạy cảm:\n"
         "- Máu me, vết thương hở, tai nạn va chạm ghê rợn\n"
         "- Dao, kéo, hung khí, vũ khí, gậy gộc, vật sắc nhọn, cảnh xô xát/khống chế bạo lực\n"
         "- Vùng nhạy cảm cơ thể, hở hang, nội y, 18+\n"
         "- Biển số xe rõ nét hoặc khuôn mặt nạn nhân/chi tiết phản cảm\n\n"
+        "NHIỆM VỤ 2 — VIẾT LẠI TIÊU ĐỀ MANG CHẤT RIÊNG & AN TOÀN FACEBOOK:\n"
+        "- Dựa vào cả HÌNH ẢNH và caption gốc, viết lại 1 tiêu đề mới hoàn toàn (không copy nguyên văn nguồn, dài 40-85 ký tự), tự nhiên, gợi tò mò để khách muốn bấm xem clip.\n"
+        "- BẮT BUỘC né các từ dễ bị Facebook bóp tương tác/kiểm duyệt: thay dao -> 🔪, kéo -> ✂️, máu -> 🩸, đầu/não -> 🧠, tay/chân -> 🤚/🦵, hành hung/đánh -> 'tác động vật lý', tai nạn -> 'va chạm', trộm -> 'cầm nhầm/kẻ gian', đau lòng -> 'đ@u lòng'...\n"
+        "- Nếu caption gốc quá cụt (như 'Bộp ....'), hãy dựa vào hình ảnh để viết thành 1 câu tiêu đề cuốn hút, rõ ý.\n"
+        "- Viết thêm 1 câu mô tả ngắn (rewritten_subtitle, <= 110 ký tự) hiển thị ngay dưới tiêu đề trên web.\n\n"
         "Trả về DUY NHẤT JSON thuần:\n"
         "{\n"
         '  "block": false,\n'
-        '  "reason": "Lý do ngắn gọn (nếu block=true vì cực kỳ ghê rợn/khiêu dâm không thể chỉ làm mờ)",\n'
-        '  "boxes": [[ymin, xmin, ymax, xmax]]\n'
+        '  "reason": "",\n'
+        '  "boxes": [[ymin, xmin, ymax, xmax]],\n'
+        '  "rewritten_title": "Tiêu đề mới tự nhiên, né từ nhạy cảm...",\n'
+        '  "rewritten_subtitle": "Câu mô tả ngắn gợi mở xem clip bên dưới..."\n'
         "}\n"
-        "Trong đó mỗi box là tọa độ chuẩn hóa 0..1000 (số nguyên). Nếu ảnh hoàn toàn sạch, trả boxes: []."
+        "Mỗi box là tọa độ chuẩn hóa 0..1000 (số nguyên). Nếu ảnh sạch, trả boxes: []."
     )
 
     payload = {
@@ -152,10 +190,12 @@ def detect_sensitive_regions_gemini(image_path: Path) -> Dict[str, Any]:
                 "block": bool(parsed.get("block", False)),
                 "reason": str(parsed.get("reason", "")),
                 "boxes": parsed.get("boxes") if isinstance(parsed.get("boxes"), list) else [],
+                "rewritten_title": str(parsed.get("rewritten_title", "")).strip(),
+                "rewritten_subtitle": str(parsed.get("rewritten_subtitle", "")).strip(),
             }
         except Exception as e:
             logger.warning(f"Lỗi Gemini Vision ({model}): {e}")
-    return {"block": False, "reason": "", "boxes": []}
+    return {"block": False, "reason": "", "boxes": [], "rewritten_title": "", "rewritten_subtitle": ""}
 
 
 def apply_blur_censor(src_jpg: Path, dst_jpg: Path, boxes: List[List[int]]) -> int:
@@ -206,10 +246,10 @@ def apply_blur_censor(src_jpg: Path, dst_jpg: Path, boxes: List[List[int]]) -> i
     return censored_count
 
 
-def optimize_video_and_poster(raw_mp4: Path, post_id: str) -> Tuple[Optional[Path], Optional[Path], int, bool, str]:
+def optimize_video_and_poster(raw_mp4: Path, post_id: str, raw_caption: str = "") -> Tuple[Optional[Path], Optional[Path], int, bool, str, str, str]:
     """
-    Nén video nhẹ chuẩn 4G + cắt ảnh thumbnail ở giây 2.0 + quét & làm mờ vùng nhạy cảm 18+/máu me/vũ khí.
-    Trả về: (web_mp4, poster_jpg, censored_boxes_count, blocked, block_reason)
+    Nén video nhẹ chuẩn 4G + cắt ảnh thumbnail ở giây 2.0 + quét Vision AI (che mờ 18+ & biến tấu tiêu đề né kiểm duyệt FB).
+    Trả về: (web_mp4, poster_jpg, censored_boxes_count, blocked, block_reason, rewritten_title, rewritten_subtitle)
     """
     web_mp4 = MEDIA_DIR / f"{post_id}.mp4"
     raw_jpg = MEDIA_DIR / f"{post_id}_raw.jpg"
@@ -248,19 +288,27 @@ def optimize_video_and_poster(raw_mp4: Path, post_id: str) -> Tuple[Optional[Pat
         cmd_thumb2 = ["ffmpeg", "-y", "-ss", "00:00:00.5", "-i", str(web_mp4), "-vframes", "1", "-q:v", "2", str(raw_jpg)]
         subprocess.run(cmd_thumb2, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # 3. Quét Gemini Vision & làm mờ vùng nhạy cảm / 18+ / máu me / dao kéo / vũ khí
-    vision = detect_sensitive_regions_gemini(raw_jpg)
+    # 3. Quét Gemini Vision (2 trong 1: làm mờ vùng nhạy cảm + biến tấu tiêu đề né kiểm duyệt FB)
+    vision = detect_sensitive_regions_gemini(raw_jpg, raw_caption=raw_caption)
     if vision.get("block"):
         for f in (web_mp4, raw_jpg, poster_jpg):
             if f.exists():
                 f.unlink()
-        return None, None, 0, True, vision.get("reason", "Nội dung nhạy cảm/bạo lực cực đoan")
+        return None, None, 0, True, vision.get("reason", "Nội dung nhạy cảm/bạo lực cực đoan"), "", ""
 
     censored_count = apply_blur_censor(raw_jpg, poster_jpg, vision.get("boxes", []))
     if raw_jpg.exists():
         raw_jpg.unlink()
 
-    return web_mp4, poster_jpg, censored_count, False, ""
+    return (
+        web_mp4,
+        poster_jpg,
+        censored_count,
+        False,
+        "",
+        vision.get("rewritten_title", ""),
+        vision.get("rewritten_subtitle", ""),
+    )
 
 
 def load_posts_db() -> Dict[str, Any]:
@@ -359,14 +407,18 @@ def scrape_telegram_channel(channel: str, limit: int = 3) -> List[Dict[str, Any]
                     if chunk:
                         f.write(chunk)
 
-            web_mp4, poster_jpg, censored_n, blocked, reason = optimize_video_and_poster(tmp_mp4, post_id)
+            web_mp4, poster_jpg, censored_n, blocked, reason, ai_title, ai_sub = optimize_video_and_poster(
+                tmp_mp4, post_id, raw_caption=raw_text
+            )
             if tmp_mp4.exists():
                 tmp_mp4.unlink()
             if blocked:
                 logger.warning(f"⛔ Gemini Vision chặn bài {data_post}: {reason}")
                 continue
 
-            entry = upsert_post(post_id, title, subtitle, category="Đời sống", source_post=f"https://t.me/{data_post}")
+            final_title = sanitize_fb_trigger_words(ai_title or title)
+            final_sub = sanitize_fb_trigger_words(ai_sub or subtitle)
+            entry = upsert_post(post_id, final_title, final_sub, category="Đời sống", source_post=f"https://t.me/{data_post}")
             entry["censored_regions"] = censored_n
             entry["web_url"] = f"{PUBLIC_BASE_URL}/?p={post_id}"
             imported.append(entry)
@@ -392,12 +444,16 @@ def import_local_video(video_path: Path, raw_caption: str, category: str = "Đ�
 
     post_id = f"hh_{datetime.now().strftime('%Y%m%d%H%M%S')}"
     title, subtitle = clean_caption_for_fb(raw_caption)
-    web_mp4, poster_jpg, censored_n, blocked, reason = optimize_video_and_poster(video_path, post_id)
+    web_mp4, poster_jpg, censored_n, blocked, reason, ai_title, ai_sub = optimize_video_and_poster(
+        video_path, post_id, raw_caption=raw_caption
+    )
     if blocked:
         logger.warning(f"⛔ Gemini Vision chặn clip: {reason}")
         return None
 
-    entry = upsert_post(post_id, title, subtitle, category=category)
+    final_title = sanitize_fb_trigger_words(ai_title or title)
+    final_sub = sanitize_fb_trigger_words(ai_sub or subtitle)
+    entry = upsert_post(post_id, final_title, final_sub, category=category)
     entry["censored_regions"] = censored_n
     entry["web_url"] = f"{PUBLIC_BASE_URL}/?p={post_id}"
     logger.info(f"✅ Đã xuất bản clip '{post_id}' (che mờ {censored_n} vùng nhạy cảm) -> {entry['web_url']}")
