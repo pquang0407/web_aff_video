@@ -22,6 +22,41 @@
     ]
   },
   "videos": {
+    "tho_gau_3d_20261202001622": {
+      "id": "tho_gau_3d_20261202001622",
+      "title": "[3D Thỏ & Gấu] Hạt gạo ân tình",
+      "duration": "00:46",
+      "views": "299.5K",
+      "likes": "14.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261202001622.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261202001622_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá câu chuyện cảm động mang tên Hạt gạo ân tình đầy ý nghĩa nhân văn sâu sắc. #HạtGạoÂnTình #TruyệnNgắn #ĐờiSống #24HDờiSống",
+      "relatedProducts": [
+        {
+          "title": "Sách truyện ngắn hay",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/zO2Te2"
+        },
+        {
+          "title": "Gói gạo từ thiện",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/qky1wq"
+        },
+        {
+          "title": "Quà tặng ý nghĩa",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/VDIAcr"
+        }
+      ]
+    },
     "tho_gau_3d_20261201232129": {
       "id": "tho_gau_3d_20261201232129",
       "title": "[3D Thỏ & Gấu] Chim phóng sinh",
@@ -1244,36 +1279,36 @@
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Chim phóng sinh",
+      "title": "[3D Thỏ & Gấu] Hạt gạo ân tình",
       "duration": "00:46",
-      "views": "280.5K",
-      "likes": "26.8K",
+      "views": "299.5K",
+      "likes": "14.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261201232129.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261201232129_poster.jpg",
-      "description": "Góc nhìn sâu sắc về câu chuyện Chim phóng sinh và Tiếng chim trong bão qua nét vẽ hoạt hình 3D cực đáng yêu! #ChimPhongsinh #DoiSong #HoatHinh3D #TinTuc",
+      "videoUrl": "videos/tho_gau_3d_20261202001622.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261202001622_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá câu chuyện cảm động mang tên Hạt gạo ân tình đầy ý nghĩa nhân văn sâu sắc. #HạtGạoÂnTình #TruyệnNgắn #ĐờiSống #24HDờiSống",
       "relatedProducts": [
         {
-          "title": "Lồng chim cảnh",
+          "title": "Sách truyện ngắn hay",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/FSqYaR"
-        },
-        {
-          "title": "Sách truyện ngắn",
-          "tag": "Ưu đãi Shopee",
-          "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/EGOZZP"
+          "url": "https://shp.tho-hoantien.com/zO2Te2"
         },
         {
-          "title": "Gấu bông dễ thương",
+          "title": "Gói gạo từ thiện",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/2pDtuj"
+          "url": "https://shp.tho-hoantien.com/qky1wq"
+        },
+        {
+          "title": "Quà tặng ý nghĩa",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/VDIAcr"
         }
       ]
     }
