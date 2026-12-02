@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261202011627": {
+      "id": "tho_gau_3d_20261202011627",
+      "title": "[3D Thỏ & Gấu] Nắng sẽ về trên môi em thơ",
+      "duration": "00:46",
+      "views": "341.5K",
+      "likes": "13.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261202011627.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261202011627_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá câu chuyện đầy cảm xúc qua trang truyện ngắn Tiếng chim trong bão. #ThoDoGauBeo #NangSeVe #TruyenNgan #DoiSong",
+      "relatedProducts": [
+        {
+          "title": "Sách truyện ngắn hay",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/PKb3BB"
+        },
+        {
+          "title": "Gấu bông dễ thương",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/OZuVKW"
+        },
+        {
+          "title": "Áo hoodie đỏ nam nữ",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Fktueq"
+        }
+      ]
+    },
     "tho_gau_3d_20261202004639": {
       "id": "tho_gau_3d_20261202004639",
       "title": "[3D Thỏ & Gấu] Quy y",
@@ -1318,36 +1353,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Quy y",
+      "title": "[3D Thỏ & Gấu] Nắng sẽ về trên môi em thơ",
       "duration": "00:46",
-      "views": "143.5K",
-      "likes": "27.8K",
+      "views": "341.5K",
+      "likes": "13.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261202004639.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261202004639_poster.jpg",
-      "description": "Khi tâm hồn cần một chốn bình yên, hãy cùng Thỏ Đỏ và Gấu Béo tìm về cội nguồn an nhiên qua tác phẩm ý nghĩa này. #QuyY #ChuaLanh #TruyenNgan #PhatPhap",
+      "videoUrl": "videos/tho_gau_3d_20261202011627.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261202011627_poster.jpg",
+      "description": "Cùng Thỏ Đỏ và Gấu Béo khám phá câu chuyện đầy cảm xúc qua trang truyện ngắn Tiếng chim trong bão. #ThoDoGauBeo #NangSeVe #TruyenNgan #DoiSong",
       "relatedProducts": [
         {
-          "title": "Sách tâm linh",
+          "title": "Sách truyện ngắn hay",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/uhivE4"
+          "url": "https://shp.tho-hoantien.com/PKb3BB"
         },
         {
-          "title": "Bộ ấm trà gốm",
+          "title": "Gấu bông dễ thương",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/bP8mRf"
+          "url": "https://shp.tho-hoantien.com/OZuVKW"
         },
         {
-          "title": "Tranh treo tường thiền định",
+          "title": "Áo hoodie đỏ nam nữ",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/dWxeOd"
+          "url": "https://shp.tho-hoantien.com/Fktueq"
         }
       ]
     }
