@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261201232129": {
+      "id": "tho_gau_3d_20261201232129",
+      "title": "[3D Thỏ & Gấu] Chim phóng sinh",
+      "duration": "00:46",
+      "views": "280.5K",
+      "likes": "26.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261201232129.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201232129_poster.jpg",
+      "description": "Góc nhìn sâu sắc về câu chuyện Chim phóng sinh và Tiếng chim trong bão qua nét vẽ hoạt hình 3D cực đáng yêu! #ChimPhongsinh #DoiSong #HoatHinh3D #TinTuc",
+      "relatedProducts": [
+        {
+          "title": "Lồng chim cảnh",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/FSqYaR"
+        },
+        {
+          "title": "Sách truyện ngắn",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/EGOZZP"
+        },
+        {
+          "title": "Gấu bông dễ thương",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/2pDtuj"
+        }
+      ]
+    },
     "tho_gau_3d_20261201225335": {
       "id": "tho_gau_3d_20261201225335",
       "title": "[3D Thỏ & Gấu] Những đứa con nuôi",
@@ -1213,36 +1248,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Những đứa con nuôi",
+      "title": "[3D Thỏ & Gấu] Chim phóng sinh",
       "duration": "00:46",
-      "views": "120.5K",
-      "likes": "12.8K",
+      "views": "280.5K",
+      "likes": "26.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261201225335.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261201225335_poster.jpg",
-      "description": "Lắng đọng cùng câu chuyện đầy cảm xúc về tình người trong nghịch cảnh từ tác phẩm Tiếng chim trong bão. #nhungduaconnuoi #tiengchimtrongbao #doisong #chuyenhay",
+      "videoUrl": "videos/tho_gau_3d_20261201232129.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261201232129_poster.jpg",
+      "description": "Góc nhìn sâu sắc về câu chuyện Chim phóng sinh và Tiếng chim trong bão qua nét vẽ hoạt hình 3D cực đáng yêu! #ChimPhongsinh #DoiSong #HoatHinh3D #TinTuc",
       "relatedProducts": [
         {
-          "title": "sách văn học",
+          "title": "Lồng chim cảnh",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/YU5bRy"
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/FSqYaR"
         },
         {
-          "title": "truyện ngắn hay",
+          "title": "Sách truyện ngắn",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/ES85cF"
+          "url": "https://shp.tho-hoantien.com/EGOZZP"
         },
         {
-          "title": "sách phát triển bản thân",
+          "title": "Gấu bông dễ thương",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/K4HmUx"
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/2pDtuj"
         }
       ]
     }
