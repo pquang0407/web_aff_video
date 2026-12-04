@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261204214118": {
+      "id": "tho_gau_3d_20261204214118",
+      "title": "[3D Thỏ & Gấu] Chọn nghỉ việc để chăm lo các con, mình chồng kiếm tiền",
+      "duration": "00:46",
+      "views": "350.5K",
+      "likes": "22.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261204214118.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204214118_poster.jpg",
+      "description": "Khi sự nghiệp 25 năm đặt lên bàn cân với tương lai của các con, người mẹ này đã đưa ra một quyết định đầy can đảm. Bạn nghĩ sao về lựa chọn này? #DoiSong #GiaDinh #NuoiDayCon #ChuyenNguoiMe",
+      "relatedProducts": [
+        {
+          "title": "Sách nuôi dạy con",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/8vhadC"
+        },
+        {
+          "title": "Đồ gia dụng thông minh",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Et01Yy"
+        },
+        {
+          "title": "Thực phẩm sạch",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/NmjIi2"
+        }
+      ]
+    },
     "tho_gau_3d_20261204211253": {
       "id": "tho_gau_3d_20261204211253",
       "title": "[3D Thỏ & Gấu] Tôi có nên cho gia đình người tình của chồng biết chuyện ngoại tình?",
@@ -1633,36 +1668,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Tôi có nên cho gia đình người tình của chồng biết chuyện ngoại tình?",
+      "title": "[3D Thỏ & Gấu] Chọn nghỉ việc để chăm lo các con, mình chồng kiếm tiền",
       "duration": "00:46",
-      "views": "309.5K",
-      "likes": "13.8K",
+      "views": "350.5K",
+      "likes": "22.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261204211253.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261204211253_poster.jpg",
-      "description": "Chồng ngoại tình với người phụ nữ đã có gia đình, vẫn giả vờ làm người mẫu mực. Liệu vạch trần có phải là cách hay? #GiaDinh #NgoaiTinh #TamSu #24hTinNong",
+      "videoUrl": "videos/tho_gau_3d_20261204214118.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204214118_poster.jpg",
+      "description": "Khi sự nghiệp 25 năm đặt lên bàn cân với tương lai của các con, người mẹ này đã đưa ra một quyết định đầy can đảm. Bạn nghĩ sao về lựa chọn này? #DoiSong #GiaDinh #NuoiDayCon #ChuyenNguoiMe",
       "relatedProducts": [
         {
-          "title": "Sách tâm lý hôn nhân",
+          "title": "Sách nuôi dạy con",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/eoUgFT"
+          "url": "https://shp.tho-hoantien.com/8vhadC"
         },
         {
-          "title": "Máy ghi âm mini",
+          "title": "Đồ gia dụng thông minh",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/ZfpY0i"
+          "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Et01Yy"
         },
         {
-          "title": "Camera giám sát",
+          "title": "Thực phẩm sạch",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/YA3Lu5"
+          "img": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/NmjIi2"
         }
       ]
     }
