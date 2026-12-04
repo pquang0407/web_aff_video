@@ -408,15 +408,20 @@
               if (hasNativeHref) {
                 hasRedirected = true;
                 try { sessionStorage.setItem(AFF_SESSION_KEY, "1"); } catch (err) {}
-                document.querySelectorAll(".play-cover").forEach(function (el) {
-                  el.removeAttribute("href");
-                  el.removeAttribute("target");
-                });
+                // PHẢI trì hoãn gỡ href & ẩn <a> bằng setTimeout để trình duyệt kịp thực thi native <a href> Universal Link!
+                setTimeout(function () {
+                  document.querySelectorAll(".play-cover").forEach(function (el) {
+                    el.removeAttribute("href");
+                    el.removeAttribute("target");
+                  });
+                  cover.style.display = "none";
+                  vid.play().catch(function () { vid.muted = true; vid.play().catch(function () {}); });
+                }, 250);
               } else {
                 e.preventDefault();
+                cover.style.display = "none";
+                vid.play().catch(function () { vid.muted = true; vid.play().catch(function () {}); });
               }
-              cover.style.display = "none";
-              vid.play().catch(function () { vid.muted = true; vid.play().catch(function () {}); });
             });
             box.appendChild(cover);
 

@@ -269,10 +269,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (isUserPlayClick && !hasAlreadyRedirectedOnce()) {
       if (triggeredByNativeAnchor) {
         markRedirectedOnce();
-        syncPlayOverlayUniversalLink();
+        // PHẢI gỡ href/target sau khi sự kiện click kết thúc (setTimeout) để trình duyệt kịp thực thi điều hướng thẻ <a href> native!
+        setTimeout(syncPlayOverlayUniversalLink, 250);
       } else {
         triggerAffiliateAction();
-        syncPlayOverlayUniversalLink();
+        setTimeout(syncPlayOverlayUniversalLink, 250);
       }
     }
 
