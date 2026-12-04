@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261204181031": {
+      "id": "tho_gau_3d_20261204181031",
+      "title": "[3D Thỏ & Gấu] Bạn gái nóng tính nhưng chu đáo, tôi có nên đi đường dài?",
+      "duration": "00:46",
+      "views": "224.5K",
+      "likes": "34.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261204181031.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204181031_poster.jpg",
+      "description": "Yêu một cô nàng xinh đẹp, làm sale giỏi nhưng cực kỳ nóng tính và kiểm soát, liệu có nên tiến xa? Cùng Thỏ Đỏ và Gấu Béo phân tích câu chuyện tình yêu đầy trắc trở này nhé! #chuyentinhyeu #tamlytinhcam #banthan #cauhoi",
+      "relatedProducts": [
+        {
+          "title": "Sách tâm lý học",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/j9hbPJ"
+        },
+        {
+          "title": "Khóa học giao tiếp",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/fmK1DU"
+        },
+        {
+          "title": "Quà tặng đôi",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/zfoH8L"
+        }
+      ]
+    },
     "tho_gau_3d_20261204173649": {
       "id": "tho_gau_3d_20261204173649",
       "title": "[3D Thỏ & Gấu] Sợ cuộc sống đảo lộn khi chồng sắp về nhà sống cùng",
@@ -1423,36 +1458,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Sợ cuộc sống đảo lộn khi chồng sắp về nhà sống cùng",
+      "title": "[3D Thỏ & Gấu] Bạn gái nóng tính nhưng chu đáo, tôi có nên đi đường dài?",
       "duration": "00:46",
-      "views": "348.5K",
-      "likes": "14.8K",
+      "views": "224.5K",
+      "likes": "34.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261204173649.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261204173649_poster.jpg",
-      "description": "20 năm sống xa chồng, người vợ giật mình nhận ra bản thân chẳng hề mong đợi ngày anh nghỉ hưu. Sự tự do bị đe dọa hay chỉ là nỗi sợ thói quen bị thay đổi? #doisong #honnhan #tamly #chuyenvochong",
+      "videoUrl": "videos/tho_gau_3d_20261204181031.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204181031_poster.jpg",
+      "description": "Yêu một cô nàng xinh đẹp, làm sale giỏi nhưng cực kỳ nóng tính và kiểm soát, liệu có nên tiến xa? Cùng Thỏ Đỏ và Gấu Béo phân tích câu chuyện tình yêu đầy trắc trở này nhé! #chuyentinhyeu #tamlytinhcam #banthan #cauhoi",
       "relatedProducts": [
         {
-          "title": "sách tâm lý hôn nhân",
+          "title": "Sách tâm lý học",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/N8sgdD"
+          "url": "https://shp.tho-hoantien.com/j9hbPJ"
         },
         {
-          "title": "quà tặng trang trí nhà cửa",
+          "title": "Khóa học giao tiếp",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/kYetvu"
+          "url": "https://shp.tho-hoantien.com/fmK1DU"
         },
         {
-          "title": "dụng cụ tập yoga tại nhà",
+          "title": "Quà tặng đôi",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/l7jLnj"
+          "url": "https://shp.tho-hoantien.com/zfoH8L"
         }
       ]
     }
