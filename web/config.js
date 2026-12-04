@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261204221554": {
+      "id": "tho_gau_3d_20261204221554",
+      "title": "[3D Thỏ & Gấu] Vợ không chịu đi làm lại dù các con đã lớn",
+      "duration": "00:46",
+      "views": "348.5K",
+      "likes": "31.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261204221554.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204221554_poster.jpg",
+      "description": "Vợ nghỉ việc 8 năm chăm con, giờ con lớn vẫn từ chối đi làm khiến chồng lo lắng kinh tế. Liệu đây là sự hy sinh hay là tư tưởng thụt lùi? #24hTinNong #HonNhan #GiaDinh #ChuyenVoChong",
+      "relatedProducts": [
+        {
+          "title": "Gia dụng thông minh",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/R0CEjD"
+        },
+        {
+          "title": "Khóa học kỹ năng mềm",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/2ikT6H"
+        },
+        {
+          "title": "Sách quản lý tài chính",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/tfWrwk"
+        }
+      ]
+    },
     "tho_gau_3d_20261204214118": {
       "id": "tho_gau_3d_20261204214118",
       "title": "[3D Thỏ & Gấu] Chọn nghỉ việc để chăm lo các con, mình chồng kiếm tiền",
@@ -1668,36 +1703,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Chọn nghỉ việc để chăm lo các con, mình chồng kiếm tiền",
+      "title": "[3D Thỏ & Gấu] Vợ không chịu đi làm lại dù các con đã lớn",
       "duration": "00:46",
-      "views": "350.5K",
-      "likes": "22.8K",
+      "views": "348.5K",
+      "likes": "31.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261204214118.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261204214118_poster.jpg",
-      "description": "Khi sự nghiệp 25 năm đặt lên bàn cân với tương lai của các con, người mẹ này đã đưa ra một quyết định đầy can đảm. Bạn nghĩ sao về lựa chọn này? #DoiSong #GiaDinh #NuoiDayCon #ChuyenNguoiMe",
+      "videoUrl": "videos/tho_gau_3d_20261204221554.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204221554_poster.jpg",
+      "description": "Vợ nghỉ việc 8 năm chăm con, giờ con lớn vẫn từ chối đi làm khiến chồng lo lắng kinh tế. Liệu đây là sự hy sinh hay là tư tưởng thụt lùi? #24hTinNong #HonNhan #GiaDinh #ChuyenVoChong",
       "relatedProducts": [
         {
-          "title": "Sách nuôi dạy con",
+          "title": "Gia dụng thông minh",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/8vhadC"
-        },
-        {
-          "title": "Đồ gia dụng thông minh",
-          "tag": "Ưu đãi Shopee",
-          "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/Et01Yy"
+          "url": "https://shp.tho-hoantien.com/R0CEjD"
         },
         {
-          "title": "Thực phẩm sạch",
+          "title": "Khóa học kỹ năng mềm",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/NmjIi2"
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/2ikT6H"
+        },
+        {
+          "title": "Sách quản lý tài chính",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/tfWrwk"
         }
       ]
     }
