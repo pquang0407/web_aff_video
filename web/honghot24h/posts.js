@@ -4,7 +4,6 @@
  */
 window.HONGHOT_CONFIG = {
   "brandName": "Hóng Hớt 24H",
-  "affiliateUrl": "https://shp.tho-hoantien.com/vtOWH1",
   "posts": {
     "hh_hongbien_ez_17770": {
       "id": "hh_hongbien_ez_17770",
@@ -32,8 +31,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17770"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17774": {
       "id": "hh_hongbien_ez_17774",
@@ -50,8 +48,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17774"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17775": {
       "id": "hh_hongbien_ez_17775",
@@ -68,8 +65,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17775"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17776": {
       "id": "hh_hongbien_ez_17776",
@@ -98,8 +94,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17776"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17780": {
       "id": "hh_hongbien_ez_17780",
@@ -116,8 +111,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17780"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17715": {
       "id": "hh_hongbien_ez_17715",
@@ -134,8 +128,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17715"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17716": {
       "id": "hh_hongbien_ez_17716",
@@ -164,8 +157,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17716"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17721": {
       "id": "hh_hongbien_ez_17721",
@@ -181,8 +173,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17721"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17722": {
       "id": "hh_hongbien_ez_17722",
@@ -198,8 +189,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17722"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17724": {
       "id": "hh_hongbien_ez_17724",
@@ -216,8 +206,7 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17724"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17696": {
       "id": "hh_hongbien_ez_17696",
@@ -226,8 +215,7 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17696.mp4",
       "posterUrl": "media/hh_hongbien_ez_17696_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17696"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17697": {
       "id": "hh_hongbien_ez_17697",
@@ -236,8 +224,7 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17697.mp4",
       "posterUrl": "media/hh_hongbien_ez_17697_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17697"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17700": {
       "id": "hh_hongbien_ez_17700",
@@ -246,8 +233,7 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17700.mp4",
       "posterUrl": "media/hh_hongbien_ez_17700_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17700"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17701": {
       "id": "hh_hongbien_ez_17701",
@@ -256,8 +242,7 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17701.mp4",
       "posterUrl": "media/hh_hongbien_ez_17701_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17701"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17707": {
       "id": "hh_hongbien_ez_17707",
@@ -266,8 +251,7 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17707.mp4",
       "posterUrl": "media/hh_hongbien_ez_17707_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17707"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17711": {
       "id": "hh_hongbien_ez_17711",
@@ -276,8 +260,7 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17711.mp4",
       "posterUrl": "media/hh_hongbien_ez_17711_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17711"
+      "category": "Đời sống"
     },
     "hh_hongbien_ez_17712": {
       "id": "hh_hongbien_ez_17712",
@@ -286,12 +269,7 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17712.mp4",
       "posterUrl": "media/hh_hongbien_ez_17712_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống",
-      "source": "https://t.me/hongbien_ez/17712",
-      "posted_fb": true,
-      "fb_page_id": "1364276813441967",
-      "fb_page_name": "Thỏ AI News",
-      "fb_post_url": "https://www.facebook.com/1364276813441967_122125190895502018"
+      "category": "Đời sống"
     }
   }
 };

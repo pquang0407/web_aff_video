@@ -47,7 +47,7 @@ POSTS_JS_PATH = HONGHOT_DIR / "posts.js"
 
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 
-DEFAULT_AFFILIATE_URL = "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=honghot24h_play-vid_30a2abe6e6"
+DEFAULT_AFFILIATE_URL = "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=hh24h-vid_30a2abe6e6"
 PUBLIC_BASE_URL = "https://tho-news.com/honghot24h"
 GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite-preview"]
 
@@ -320,12 +320,22 @@ def load_posts_db() -> Dict[str, Any]:
     return {"posts": {}}
 
 
+PUBLIC_POST_KEYS = ("id", "title", "subtitle", "bodyText", "videoUrl", "posterUrl", "mediaItems", "date", "category")
+
+
 def save_posts_db_and_js(db: Dict[str, Any]) -> None:
+    # Lưu đầy đủ thông tin nội bộ (source, fb_page_name, fb_post_url, posted_fb...) vào posts_db.json cho Web Admin
     POSTS_DB_PATH.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # File posts.js công khai trên web CHỈ xuất các trường hiển thị, lọc sạch mọi trường nội bộ
+    public_posts: Dict[str, Any] = {}
+    for pid, pdata in (db.get("posts") or {}).items():
+        if isinstance(pdata, dict):
+            public_posts[pid] = {k: pdata[k] for k in PUBLIC_POST_KEYS if k in pdata}
+
     js_obj = {
         "brandName": "Hóng Hớt 24H",
-        "affiliateUrl": DEFAULT_AFFILIATE_URL,
-        "posts": db.get("posts", {}),
+        "posts": public_posts,
     }
     js_content = (
         "/**\n"

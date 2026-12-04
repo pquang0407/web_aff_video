@@ -310,9 +310,18 @@
       <h2 class="more-heading">Clip mới cập nhật</h2>
       <div class="more-list" id="moreList"></div>
     </section>
+
+    <footer style="margin-top:32px; padding-top:16px; border-top:1px solid #e2e8f0; text-align:center; font-size:12px; color:#64748b; line-height:1.8;">
+      <div>© 2026 Hóng Hớt 24H • Tin tức &amp; Video đời sống</div>
+      <div>
+        <a href="../" style="color:#475569; text-decoration:none; margin:0 6px;">Trang chủ</a> •
+        <a href="../privacy.html" style="color:#475569; text-decoration:none; margin:0 6px;">Chính sách bảo mật</a> •
+        <a href="../terms.html" style="color:#475569; text-decoration:none; margin:0 6px;">Điều khoản sử dụng</a>
+      </div>
+    </footer>
   </main>
 
-  <script src="posts.js?v=20261201c"></script>
+  <script src="posts.js?v=20261205"></script>
   <script>
     (function () {
       const cfg = window.HONGHOT_CONFIG || { posts: {} };
@@ -336,7 +345,7 @@
         try { return sessionStorage.getItem(AFF_SESSION_KEY) === "1"; } catch (e) { return false; }
       }
       const DIRECT_SHOPEE_UNIVERSAL_LINK =
-        "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=honghot24h_play-vid_30a2abe6e6";
+        "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=hh24h-vid_30a2abe6e6";
 
       function triggerAffOnce() {
         if (alreadyRedirected()) return;

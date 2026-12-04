@@ -214,7 +214,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const DIRECT_SHOPEE_UNIVERSAL_LINK =
-    "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=tho_news_play-vid_30a2abe6e6";
+    "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=tn3d-vid_30a2abe6e6";
 
   function triggerAffiliateAction(customUrl) {
     // Khóa chặt: 1 phiên mở tab chỉ chuyển duy nhất 1 lần khi bấm Play lần đầu
