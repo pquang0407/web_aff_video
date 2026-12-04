@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261204194903": {
+      "id": "tho_gau_3d_20261204194903",
+      "title": "[3D Thỏ & Gấu] Trả lời được ba câu hỏi của chồng, anh sẽ xem xét lại việc tôi ngoại...",
+      "duration": "00:46",
+      "views": "264.5K",
+      "likes": "23.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261204194903.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204194903_poster.jpg",
+      "description": "Người vợ 43 tuổi đi tập gym rồi sa ngã vào lưới tình với nhân tình, bị chồng phát hiện và bắt trả lời ba câu hỏi oái oăm mới xem xét tha thứ. #DoiSong #NgoaiTinh #TamSu #GiaDinh",
+      "relatedProducts": [
+        {
+          "title": "Thảm tập gym cao cấp",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/owem7I"
+        },
+        {
+          "title": "Quần áo tập gym nữ",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/mL6iSD"
+        },
+        {
+          "title": "Bình nước thể thao",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/b6RzH7"
+        }
+      ]
+    },
     "tho_gau_3d_20261204191640": {
       "id": "tho_gau_3d_20261204191640",
       "title": "[3D Thỏ & Gấu] Tôi nghỉ việc để chăm lo gia đình, vợ kiếm tiền rồi khinh chồng",
@@ -1528,36 +1563,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Tôi nghỉ việc để chăm lo gia đình, vợ kiếm tiền rồi khinh chồng",
+      "title": "[3D Thỏ & Gấu] Trả lời được ba câu hỏi của chồng, anh sẽ xem xét lại việc tôi ngoại...",
       "duration": "00:46",
-      "views": "154.5K",
-      "likes": "26.8K",
+      "views": "264.5K",
+      "likes": "23.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261204191640.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261204191640_poster.jpg",
-      "description": "Khi sự hy sinh của người đàn ông không được ghi nhận, liệu hôn nhân có thể cứu vãn? Một câu chuyện đầy trăn trở về sự thay đổi vị thế trong gia đình hiện đại. #HonNhan #TamSu #ChuyenGiaDinh #GocNhin",
+      "videoUrl": "videos/tho_gau_3d_20261204194903.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204194903_poster.jpg",
+      "description": "Người vợ 43 tuổi đi tập gym rồi sa ngã vào lưới tình với nhân tình, bị chồng phát hiện và bắt trả lời ba câu hỏi oái oăm mới xem xét tha thứ. #DoiSong #NgoaiTinh #TamSu #GiaDinh",
       "relatedProducts": [
         {
-          "title": "Sách tâm lý học",
+          "title": "Thảm tập gym cao cấp",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/T7v0Uc"
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/owem7I"
         },
         {
-          "title": "Khóa học hạnh phúc gia đình",
+          "title": "Quần áo tập gym nữ",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/XtjcNy"
+          "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/mL6iSD"
         },
         {
-          "title": "Quà tặng gắn kết vợ chồng",
+          "title": "Bình nước thể thao",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
-          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/YoeAOA"
+          "img": "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/b6RzH7"
         }
       ]
     }
