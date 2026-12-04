@@ -335,13 +335,32 @@
         if (hasRedirected) return true;
         try { return sessionStorage.getItem(AFF_SESSION_KEY) === "1"; } catch (e) { return false; }
       }
+      const DIRECT_SHOPEE_UNIVERSAL_LINK =
+        "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=honghot24h_play-vid_30a2abe6e6";
+
       function triggerAffOnce() {
         if (alreadyRedirected()) return;
         hasRedirected = true;
         try { sessionStorage.setItem(AFF_SESSION_KEY, "1"); } catch (e) {}
-        const url = cfg.affiliateUrl || "https://shp.tho-hoantien.com/vtOWH1";
-        const win = window.open(url, "_blank", "noopener,noreferrer");
-        if (!win) window.location.href = url;
+        let url = cfg.affiliateUrl || DIRECT_SHOPEE_UNIVERSAL_LINK;
+        if (url.indexOf("shp.tho-hoantien.com") !== -1) {
+          url = DIRECT_SHOPEE_UNIVERSAL_LINK;
+        }
+        // Dùng thẻ <a> với Universal Link HTTPS để iOS mở thẳng App Shopee không hiện popup hỏi
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noreferrer noopener";
+        a.referrerPolicy = "no-referrer";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        try {
+          a.click();
+        } catch (e) {
+          const win = window.open(url, "_blank", "noopener,noreferrer");
+          if (!win) window.location.href = url;
+        }
+        setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1000);
       }
 
       function renderMediaStack(post, autoPlayFirst) {

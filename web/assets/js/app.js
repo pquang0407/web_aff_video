@@ -213,14 +213,20 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (e) {}
   }
 
+  const DIRECT_SHOPEE_UNIVERSAL_LINK =
+    "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=tho_news_play-vid_30a2abe6e6";
+
   function triggerAffiliateAction(customUrl) {
-    // Khóa chặt: 1 người dùng chỉ bị chuyển duy nhất 1 lần khi bấm Play lần đầu, tuyệt đối không chuyển lần 2
+    // Khóa chặt: 1 phiên mở tab chỉ chuyển duy nhất 1 lần khi bấm Play lần đầu
     if (hasAlreadyRedirectedOnce()) return;
     markRedirectedOnce();
 
-    const affiliateUrl = customUrl || (CONFIG.affiliate && CONFIG.affiliate.primaryUrl)
-      ? (customUrl || CONFIG.affiliate.primaryUrl)
-      : "https://shopee.vn/flash_sale";
+    // Dùng trực tiếp Universal Link HTTPS của Shopee (https://s.shopee.vn/an_redir?...)
+    // để trên iOS Safari / Facebook mở thẳng App Shopee KHÔNG hiện bảng hỏi Cancel/Open
+    let affiliateUrl = customUrl || DIRECT_SHOPEE_UNIVERSAL_LINK;
+    if (affiliateUrl.includes("shp.tho-hoantien.com")) {
+      affiliateUrl = DIRECT_SHOPEE_UNIVERSAL_LINK;
+    }
     try {
       DeepLinkHandler.open(affiliateUrl);
     } catch (err) {

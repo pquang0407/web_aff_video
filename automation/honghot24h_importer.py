@@ -47,7 +47,7 @@ POSTS_JS_PATH = HONGHOT_DIR / "posts.js"
 
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 
-DEFAULT_AFFILIATE_URL = "https://shp.tho-hoantien.com/vtOWH1"
+DEFAULT_AFFILIATE_URL = "https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=honghot24h_play-vid_30a2abe6e6"
 PUBLIC_BASE_URL = "https://tho-news.com/honghot24h"
 GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite-preview"]
 

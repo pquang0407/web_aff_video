@@ -47,21 +47,14 @@ const DeepLinkHandler = (function () {
     hiddenLink.style.display = "none";
     document.body.appendChild(hiddenLink);
 
-    // 2. Xử lý mở link (có cơ chế fallback vượt chặn popup trên Cốc Cốc / AdBlock)
+    // 2. Xử lý mở Universal Link HTTPS trực tiếp trong sự kiện tap của người dùng
+    // Trên iOS Safari/Facebook: gọi hiddenLink.click() với Universal Link https://s.shopee.vn/... giúp mở thẳng App Shopee không hiện popup Cancel/Open
     if (env.isMobile) {
-      if (env.isInAppBrowser) {
-        try {
-          hiddenLink.click();
-        } catch (e) {
-          const w = window.open(targetUrl, "_blank", "noopener,noreferrer");
-          if (!w || w.closed || typeof w.closed === "undefined") {
-            window.location.href = targetUrl;
-          }
-        }
-      } else {
+      try {
+        hiddenLink.click();
+      } catch (e) {
         const w = window.open(targetUrl, "_blank", "noopener,noreferrer");
         if (!w || w.closed || typeof w.closed === "undefined") {
-          // Nếu bị Cốc Cốc / Safari / trình duyệt chặn popup -> điều hướng trực tiếp trên tab hiện tại
           window.location.href = targetUrl;
         }
       }
