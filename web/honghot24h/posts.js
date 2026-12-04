@@ -6,6 +6,119 @@ window.HONGHOT_CONFIG = {
   "brandName": "Hóng Hớt 24H",
   "affiliateUrl": "https://shp.tho-hoantien.com/vtOWH1",
   "posts": {
+    "hh_hongbien_ez_17770": {
+      "id": "hh_hongbien_ez_17770",
+      "title": "Vụ việc đ@u lòng tại Đồng Nai: Lực lượng chức năng đã tóm gọn nghi phạm",
+      "subtitle": "Xem ngay diễn biến chi tiết vụ việc khiến cộng đồng mạng xôn xao những ngày qua",
+      "bodyText": "‼️ Vụ thảm án tại Phú Hòa - Đồng Nai Theo thông tin ban đầu, khoảng 20h30 ngày 3/12, Lê Văn Luân (SN 1986, ngụ xã Phú Hòa) đã dùng 🔪 tấn công chị T.T.N.L. (SN 1984) và cháu L.T.N. (SN 2022) khiến cả hai nạn nhân không qua khỏi. Được biết, nhà Lê Văn Luân ở cạnh nhà của 2 nạn nhân. Ngay khi nhận được tin báo, Công an xã Phú Hòa nhanh chóng có mặt tại hiện trường khống chế, bắt giữ khẩn cấp Lê Văn Luân. Hiện, Công an xã Phú Hòa cùng các cơ quan chức năng đang khẩn trương làm rõ, điều tra các tình tiết liên quan đến vụ án.",
+      "videoUrl": "media/hh_hongbien_ez_17770.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17770_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17770_m1.jpg"
+        },
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17770_m2.jpg"
+        },
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17770_m3.jpg"
+        },
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17770_m4.jpg"
+        }
+      ],
+      "date": "04/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17770"
+    },
+    "hh_hongbien_ez_17774": {
+      "id": "hh_hongbien_ez_17774",
+      "title": "Pha gặp gỡ khó đỡ trong xe khiến tài xế hết hồn",
+      "subtitle": "Tình huống trớ trêu diễn ra ngay trong ô tô khiến ai xem cũng phải bật cười.",
+      "bodyText": "Quả này đố ông ngủ lại được luôn 🥴",
+      "videoUrl": "media/hh_hongbien_ez_17774.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17774_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17774.mp4",
+          "poster": "media/hh_hongbien_ez_17774_poster.jpg"
+        }
+      ],
+      "date": "04/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17774"
+    },
+    "hh_hongbien_ez_17775": {
+      "id": "hh_hongbien_ez_17775",
+      "title": "Căng thẳng ngày Tết: Các bác tài lời qua tiếng lại cạnh xe tải",
+      "subtitle": "Xem ngay đoạn clip ghi lại màn tranh cãi nảy lửa giữa các tài xế.",
+      "bodyText": "Tết nhất rồi bình tĩnh thôi các bác 😁",
+      "videoUrl": "media/hh_hongbien_ez_17775.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17775_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17775.mp4",
+          "poster": "media/hh_hongbien_ez_17775_poster.jpg"
+        }
+      ],
+      "date": "04/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17775"
+    },
+    "hh_hongbien_ez_17776": {
+      "id": "hh_hongbien_ez_17776",
+      "title": "Tiktoker Ngô Hạnh và sự cố bất ngờ sau khi tậu xe mới đón vận may",
+      "subtitle": "Vừa nhận xe xong đã gặp chuyện không mong muốn, cùng xem video để biết thực hư câu chuyện ra sao.",
+      "bodyText": "Tiktoker Ngô Hạnh vừa bán xe cũ mua xe mới cho hợp phong thuỷ thì lại gặp chuyện.",
+      "videoUrl": "media/hh_hongbien_ez_17776_m4.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17776_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17776_m1.jpg"
+        },
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17776_m2.jpg"
+        },
+        {
+          "type": "image",
+          "url": "media/hh_hongbien_ez_17776_m3.jpg"
+        },
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17776_m4.mp4",
+          "poster": "media/hh_hongbien_ez_17776_poster.jpg"
+        }
+      ],
+      "date": "04/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17776"
+    },
+    "hh_hongbien_ez_17780": {
+      "id": "hh_hongbien_ez_17780",
+      "title": "Khoảnh khắc thót tim vụ va chạm giao thông tại Thường Tín",
+      "subtitle": "May mắn là hai em học sinh đã bình an vô sự sau sự việc.",
+      "bodyText": "Thường Tín - Hà Nội ‼️ May mắn cho 2 em học sinh không sao",
+      "videoUrl": "media/hh_hongbien_ez_17780.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17780_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17780.mp4",
+          "poster": "media/hh_hongbien_ez_17780_poster.jpg"
+        }
+      ],
+      "date": "04/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17780"
+    },
     "hh_hongbien_ez_17715": {
       "id": "hh_hongbien_ez_17715",
       "title": "Màn lồng tiếng phim bá đạo cười bể bụng không thể nhịn cười",
