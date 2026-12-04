@@ -250,10 +250,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function startPlayVideo(isUserPlayClick = false) {
+  function syncPlayOverlayUniversalLink() {
+    if (!playerOverlay) return;
+    if (hasAlreadyRedirectedOnce()) {
+      playerOverlay.removeAttribute("href");
+      playerOverlay.removeAttribute("target");
+    } else {
+      playerOverlay.setAttribute("href", DIRECT_SHOPEE_UNIVERSAL_LINK);
+      playerOverlay.setAttribute("target", "_blank");
+      playerOverlay.setAttribute("rel", "noreferrer noopener");
+      playerOverlay.setAttribute("referrerpolicy", "no-referrer");
+    }
+  }
+
+  function startPlayVideo(isUserPlayClick = false, triggeredByNativeAnchor = false) {
     // Chỉ chuyển hướng duy nhất 1 lần mỗi phiên mở tab khi người dùng bấm Play lần đầu
+    // Nếu người dùng vừa chạm trực tiếp thẻ <a href="https://s.shopee.vn/...">, để iOS tự mở Universal Link (không gọi JS redirect trùng)
     if (isUserPlayClick && !hasAlreadyRedirectedOnce()) {
-      triggerAffiliateAction();
+      if (triggeredByNativeAnchor) {
+        markRedirectedOnce();
+        syncPlayOverlayUniversalLink();
+      } else {
+        triggerAffiliateAction();
+        syncPlayOverlayUniversalLink();
+      }
     }
 
     // Khi tự chuyển video tiếp theo (auto-next) hoặc đã phát trước đó, gọi play() ngay lập tức
@@ -267,8 +287,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (playerOverlay) {
-    playerOverlay.addEventListener("click", function () {
-      startPlayVideo(true);
+    syncPlayOverlayUniversalLink();
+    playerOverlay.addEventListener("click", function (e) {
+      const hasNativeHref = Boolean(playerOverlay.getAttribute("href")) && !hasAlreadyRedirectedOnce();
+      if (!hasNativeHref) {
+        e.preventDefault();
+      }
+      startPlayVideo(true, hasNativeHref);
     });
   }
 

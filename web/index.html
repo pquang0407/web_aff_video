@@ -61,8 +61,8 @@
             Trình duyệt của bạn không hỗ trợ phát video này.
           </video>
 
-          <!-- Overlay nút Play -->
-          <div id="playerOverlay" class="player-overlay">
+          <!-- Overlay nút Play (thẻ <a> Universal Link thật ở lần chạm đầu mỗi phiên để iOS mở thẳng App Shopee) -->
+          <a id="playerOverlay" class="player-overlay" href="https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fflash_sale&affiliate_id=17395210573&sub_id=tho_news_play-vid_30a2abe6e6" target="_blank" rel="noreferrer noopener" referrerpolicy="no-referrer" style="text-decoration:none; color:inherit;">
             <div class="quality-pill">HD 1080P • FULL</div>
 
             <div class="play-btn-circle" id="playBtn">
@@ -73,7 +73,7 @@
 
             <div class="play-hint-text">Nhấn để phát video có âm thanh</div>
             <div class="duration-pill" id="videoDuration">--:--</div>
-          </div>
+          </a>
 
           <div id="playerSpinner" class="player-spinner"></div>
         </div>
@@ -243,6 +243,6 @@
   <!-- Scripts -->
   <script src="config.js"></script>
   <script src="assets/js/deeplink.js?v=20261204"></script>
-  <script src="assets/js/app.js?v=20261204"></script>
+  <script src="assets/js/app.js?v=20261204b"></script>
 </body>
 </html>
