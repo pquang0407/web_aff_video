@@ -26,6 +26,41 @@ const CONFIG = {
     ]
   },
   "videos": {
+    "tho_gau_3d_20261204184333": {
+      "id": "tho_gau_3d_20261204184333",
+      "title": "[3D Thỏ & Gấu] Tôi giữ khoảng cách với người đàn ông biết lắng nghe mình",
+      "duration": "00:46",
+      "views": "364.5K",
+      "likes": "12.8K",
+      "uploadDate": "Vừa xong",
+      "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
+      "videoUrl": "videos/tho_gau_3d_20261204184333.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204184333_poster.jpg",
+      "description": "Kết hôn gần 18 năm cùng chồng gây dựng từ bàn tay trắng, người vợ 43 tuổi bất ngờ chạnh lòng khi chồng âm thầm gửi 150 triệu tiền thưởng cho nhà nội mà không bàn bạc. Giữa lúc chông chênh, sự quan tâm từ một đồng nghiệp nam khiến cô xao xuyến nhưng vẫn lý trí giữ khoảng cách. Câu chuyện hôn nhân đầy trăn trở khiến nhiều người suy ngẫm. #DoiSong #HonNhan #TamSu #24HDoiSong",
+      "relatedProducts": [
+        {
+          "title": "Sách nghệ thuật giữ gìn hạnh phúc gia đình",
+          "tag": "Bán chạy Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/10SJ5U"
+        },
+        {
+          "title": "Tinh dầu thơm phòng thư giãn",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/Sj3dqm"
+        },
+        {
+          "title": "Bộ cốc uống trà cao cấp",
+          "tag": "Ưu đãi Shopee",
+          "subtitle": "Xem top shop uy tín & mã giảm giá",
+          "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
+          "url": "https://shp.tho-hoantien.com/XeGNGM"
+        }
+      ]
+    },
     "tho_gau_3d_20261204181031": {
       "id": "tho_gau_3d_20261204181031",
       "title": "[3D Thỏ & Gấu] Bạn gái nóng tính nhưng chu đáo, tôi có nên đi đường dài?",
@@ -1458,36 +1493,36 @@ const CONFIG = {
     },
     "default": {
       "id": "default",
-      "title": "[3D Thỏ & Gấu] Bạn gái nóng tính nhưng chu đáo, tôi có nên đi đường dài?",
+      "title": "[3D Thỏ & Gấu] Tôi giữ khoảng cách với người đàn ông biết lắng nghe mình",
       "duration": "00:46",
-      "views": "224.5K",
-      "likes": "34.8K",
+      "views": "364.5K",
+      "likes": "12.8K",
       "uploadDate": "Vừa xong",
       "category": "🐰🐻 VŨ TRỤ THỎ & GẤU 3D",
-      "videoUrl": "videos/tho_gau_3d_20261204181031.mp4",
-      "posterUrl": "videos/tho_gau_3d_20261204181031_poster.jpg",
-      "description": "Yêu một cô nàng xinh đẹp, làm sale giỏi nhưng cực kỳ nóng tính và kiểm soát, liệu có nên tiến xa? Cùng Thỏ Đỏ và Gấu Béo phân tích câu chuyện tình yêu đầy trắc trở này nhé! #chuyentinhyeu #tamlytinhcam #banthan #cauhoi",
+      "videoUrl": "videos/tho_gau_3d_20261204184333.mp4",
+      "posterUrl": "videos/tho_gau_3d_20261204184333_poster.jpg",
+      "description": "Kết hôn gần 18 năm cùng chồng gây dựng từ bàn tay trắng, người vợ 43 tuổi bất ngờ chạnh lòng khi chồng âm thầm gửi 150 triệu tiền thưởng cho nhà nội mà không bàn bạc. Giữa lúc chông chênh, sự quan tâm từ một đồng nghiệp nam khiến cô xao xuyến nhưng vẫn lý trí giữ khoảng cách. Câu chuyện hôn nhân đầy trăn trở khiến nhiều người suy ngẫm. #DoiSong #HonNhan #TamSu #24HDoiSong",
       "relatedProducts": [
         {
-          "title": "Sách tâm lý học",
+          "title": "Sách nghệ thuật giữ gìn hạnh phúc gia đình",
           "tag": "Bán chạy Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/j9hbPJ"
+          "url": "https://shp.tho-hoantien.com/10SJ5U"
         },
         {
-          "title": "Khóa học giao tiếp",
+          "title": "Tinh dầu thơm phòng thư giãn",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/fmK1DU"
+          "url": "https://shp.tho-hoantien.com/Sj3dqm"
         },
         {
-          "title": "Quà tặng đôi",
+          "title": "Bộ cốc uống trà cao cấp",
           "tag": "Ưu đãi Shopee",
           "subtitle": "Xem top shop uy tín & mã giảm giá",
           "img": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=240&auto=format&fit=crop&q=80",
-          "url": "https://shp.tho-hoantien.com/zfoH8L"
+          "url": "https://shp.tho-hoantien.com/XeGNGM"
         }
       ]
     }
