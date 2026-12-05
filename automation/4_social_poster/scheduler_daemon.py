@@ -106,30 +106,43 @@ def check_and_run_due_posts() -> Optional[Dict[str, Any]]:
         # Lấy danh sách clip chưa đăng theo thứ tự FIFO (cũ nhất lên trước)
         fifo_pending = list(reversed(pending_videos))
         num_to_post = min(len(selected_page_ids), len(fifo_pending))
-        batch_results = []
+        stagger_minutes = max(0, int(sched.get("stagger_minutes", 30)))
 
-        logger.info(
-            f"[AUTO SCHEDULER 24/7] Đúng khung giờ ({mode}): Bắn {num_to_post} clip khác nhau cho {num_to_post}/{len(selected_page_ids)} Page (KHÔNG TRÙNG BÀI)!"
-        )
+        # Chốt trước danh sách (vid_id, target_pid) để không bị tranh chấp giữa các luồng
+        assignments = []
         for i in range(num_to_post):
             vid_id = fifo_pending[i]["id"]
-            # Dùng pick_next_round_robin_page_id để nếu kho ít clip hơn số Page thì vẫn chia đều công bằng qua các khung giờ
             target_pid = fb_service.pick_next_round_robin_page_id() if selected_page_ids[0] else None
-            logger.info(f"  -> [{i + 1}/{num_to_post}] Đăng clip '{vid_id}' lên Page ID={target_pid}")
-            try:
-                res = poster.post_video_to_social(
-                    video_id=vid_id,
-                    page_id=target_pid,
-                    simulate=bool(sched.get("simulate_mode", False)),
-                    allow_duplicate=False,
-                )
-                batch_results.append(res)
-            except Exception as post_err:
-                logger.error(f"  ❌ Lỗi đăng clip '{vid_id}' lên Page {target_pid}: {post_err}")
-            if i < num_to_post - 1:
-                time.sleep(3)
+            assignments.append((vid_id, target_pid))
 
-        return {"batch_count": len(batch_results), "results": batch_results}
+        logger.info(
+            f"[AUTO SCHEDULER 24/7] Đúng khung giờ ({mode}): Lên lịch đăng giãn cách {stagger_minutes} phút/Page cho {num_to_post}/{len(selected_page_ids)} Page (KHÔNG TRÙNG BÀI)!"
+        )
+
+        def _run_staggered_batch(items, delay_mins, sim_mode):
+            for idx, (v_id, t_pid) in enumerate(items):
+                if idx > 0 and delay_mins > 0:
+                    logger.info(f"  ⏳ [GIÃN CÁCH {delay_mins}P] Đợi {delay_mins} phút trước khi đăng bài {idx + 1}/{len(items)} ('{v_id}') lên Page {t_pid}...")
+                    time.sleep(delay_mins * 60)
+                logger.info(f"  -> [{idx + 1}/{len(items)}] Đăng clip '{v_id}' lên Page ID={t_pid}")
+                try:
+                    poster.post_video_to_social(
+                        video_id=v_id,
+                        page_id=t_pid,
+                        simulate=sim_mode,
+                        allow_duplicate=False,
+                    )
+                except Exception as post_err:
+                    logger.error(f"  ❌ Lỗi đăng clip '{v_id}' lên Page {t_pid}: {post_err}")
+
+        t_batch = threading.Thread(
+            target=_run_staggered_batch,
+            args=(assignments, stagger_minutes, bool(sched.get("simulate_mode", False))),
+            daemon=True,
+        )
+        t_batch.start()
+
+        return {"batch_count": len(assignments), "stagger_minutes": stagger_minutes, "scheduled": True}
 
     return None
 

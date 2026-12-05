@@ -10,6 +10,7 @@ HONGHOT_SERVICE.PY - Quản lý luồng đăng bài riêng cho Hóng Hớt 24H (
 import json
 import logging
 import sys
+import threading
 import time
 from datetime import datetime
 from pathlib import Path
@@ -180,9 +181,10 @@ def post_single_honghot_to_fb(
     return fb_res
 
 
-def post_batch_distinct_to_selected_pages() -> Dict[str, Any]:
+def post_batch_distinct_to_selected_pages(stagger_minutes: int = 30) -> Dict[str, Any]:
     """
-    Bắn đồng loạt N bài KHÁC NHAU cho N Fanpage đã tích chọn (mỗi Page 1 bài độc quyền, 0% trùng lặp).
+    Đăng N bài KHÁC NHAU cho N Fanpage đã tích chọn (0% trùng lặp),
+    GIÃN CÁCH 30 PHÚT giữa từng Fanpage (Page 1 đăng ngay, Page 2 sau +30p, Page 3 sau +60p...) ở luồng nền.
     """
     cfg = get_honghot_config()
     sel_ids = cfg.get("selected_page_ids") or []
@@ -195,22 +197,47 @@ def post_batch_distinct_to_selected_pages() -> Dict[str, Any]:
         return {"ok": False, "error": "Không còn bài viết nào chưa đăng trong kho Hóng Hớt 24H!"}
 
     num_to_post = min(len(sel_ids), len(pending))
-    results = []
+    delay_mins = max(0, int(cfg.get("stagger_minutes", stagger_minutes)))
+
+    assignments = []
     for i in range(num_to_post):
         p = pending[i]
         target_pid = _pick_next_hh_page_id(get_honghot_config())
-        logger.info(f"[HONGHOT BATCH] [{i+1}/{num_to_post}] Đăng '{p['id']}' lên Page {target_pid}")
-        res = post_single_honghot_to_fb(p["id"], page_id=target_pid, allow_duplicate=False)
-        results.append({"post_id": p["id"], "title": p.get("title", ""), "result": res})
-        if i < num_to_post - 1:
-            time.sleep(3)
+        assignments.append((p["id"], p.get("title", ""), target_pid))
 
-    ok_count = sum(1 for r in results if r["result"].get("ok"))
+    # Page 1 đăng ngay lập tức để trả kết quả tức thì
+    first_pid, first_title, first_page = assignments[0]
+    logger.info(f"[HONGHOT BATCH] [1/{num_to_post}] Đăng ngay '{first_pid}' lên Page {first_page}")
+    first_res = post_single_honghot_to_fb(first_pid, page_id=first_page, allow_duplicate=False)
+
+    # Các Page còn lại chạy nền giãn cách mỗi Page 30 phút
+    remaining = assignments[1:]
+    if remaining:
+        def _run_remaining_staggered(items, gap_mins):
+            for idx, (post_id, _, page_id) in enumerate(items, start=2):
+                if gap_mins > 0:
+                    logger.info(f"⏳ [HONGHOT GIÃN CÁCH {gap_mins}P] Đợi {gap_mins} phút trước khi đăng bài {idx}/{len(items) + 1} ('{post_id}') lên Page {page_id}...")
+                    time.sleep(gap_mins * 60)
+                logger.info(f"[HONGHOT BATCH] [{idx}/{len(items) + 1}] Đăng '{post_id}' lên Page {page_id}")
+                try:
+                    post_single_honghot_to_fb(post_id, page_id=page_id, allow_duplicate=False)
+                except Exception as exc:
+                    logger.error(f"❌ Lỗi đăng giãn cách '{post_id}' lên Page {page_id}: {exc}")
+
+        t = threading.Thread(target=_run_remaining_staggered, args=(remaining, delay_mins), daemon=True)
+        t.start()
+
     return {
-        "ok": ok_count > 0,
-        "posted_count": ok_count,
-        "attempted_count": len(results),
-        "results": results,
+        "ok": bool(first_res.get("ok")),
+        "posted_count": 1 if first_res.get("ok") else 0,
+        "scheduled_remaining": len(remaining),
+        "stagger_minutes": delay_mins,
+        "attempted_count": num_to_post,
+        "message": (
+            f"Đã đăng bài 1 ngay! {len(remaining)} Page còn lại sẽ tự động đăng giãn cách {delay_mins} phút/Page ở luồng nền."
+            if remaining else "Đã đăng thành công!"
+        ),
+        "results": [{"post_id": first_pid, "title": first_title, "result": first_res}],
     }
 
 
