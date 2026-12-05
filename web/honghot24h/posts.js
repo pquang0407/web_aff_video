@@ -4,7 +4,98 @@
  */
 window.HONGHOT_CONFIG = {
   "brandName": "Hóng Hớt 24H",
+  "affiliateUrl": "https://shp.tho-hoantien.com/vtOWH1",
   "posts": {
+    "hh_hongbien_ez_17791": {
+      "id": "hh_hongbien_ez_17791",
+      "title": "Va chạm giao thông bất ngờ giữa xe tải và người đi đường",
+      "subtitle": "Xem ngay diễn biến tình huống va chạm khiến nhiều người thót tim trên phố.",
+      "bodyText": "Sao mà nóng tính thế 😑",
+      "videoUrl": "media/hh_hongbien_ez_17791.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17791_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17791.mp4",
+          "poster": "media/hh_hongbien_ez_17791_poster.jpg"
+        }
+      ],
+      "date": "05/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17791"
+    },
+    "hh_hongbien_ez_17792": {
+      "id": "hh_hongbien_ez_17792",
+      "title": "Khoảnh khắc va chạm bất ngờ tại ngã tư khiến ai cũng thót tim",
+      "subtitle": "Xem ngay diễn biến vụ va chạm giao thông ghi lại từ camera an ninh",
+      "bodyText": "‼️ Đường Hồ Sen: Thanh niên phóng nhanh tông thẳng vào cột biển báo giao thông 😨",
+      "videoUrl": "media/hh_hongbien_ez_17792.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17792_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17792.mp4",
+          "poster": "media/hh_hongbien_ez_17792_poster.jpg"
+        }
+      ],
+      "date": "05/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17792"
+    },
+    "hh_hongbien_ez_17793": {
+      "id": "hh_hongbien_ez_17793",
+      "title": "Đam mê quá mức khiến cái kết thật bất ngờ",
+      "subtitle": "Khi game thủ mải mê thế giới ảo và cái kết đắng lòng cho chiếc máy.",
+      "bodyText": "Suốt ngày GTA 6 😑",
+      "videoUrl": "media/hh_hongbien_ez_17793.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17793_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17793.mp4",
+          "poster": "media/hh_hongbien_ez_17793_poster.jpg"
+        }
+      ],
+      "date": "05/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17793"
+    },
+    "hh_hongbien_ez_17794": {
+      "id": "hh_hongbien_ez_17794",
+      "title": "Pha làm việc khiến ai nấy đều cạn lời khi xem clip",
+      "subtitle": "Khoảnh khắc ghi lại tình huống dở khóc dở cười trên phố",
+      "bodyText": "Các anh làm việc thế này đây",
+      "videoUrl": "media/hh_hongbien_ez_17794.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17794_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17794.mp4",
+          "poster": "media/hh_hongbien_ez_17794_poster.jpg"
+        }
+      ],
+      "date": "05/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17794"
+    },
+    "hh_hongbien_ez_17795": {
+      "id": "hh_hongbien_ez_17795",
+      "title": "Pha xử lý xe máy đầy hú vía khiến người xem phải thót tim",
+      "subtitle": "Xem ngay tình huống giao thông cực kỳ khó đỡ diễn ra trên đường.",
+      "bodyText": "Tốn bạn quá",
+      "videoUrl": "media/hh_hongbien_ez_17795.mp4",
+      "posterUrl": "media/hh_hongbien_ez_17795_poster.jpg",
+      "mediaItems": [
+        {
+          "type": "video",
+          "url": "media/hh_hongbien_ez_17795.mp4",
+          "poster": "media/hh_hongbien_ez_17795_poster.jpg"
+        }
+      ],
+      "date": "05/12/2026",
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17795"
+    },
     "hh_hongbien_ez_17770": {
       "id": "hh_hongbien_ez_17770",
       "title": "Vụ việc đ@u lòng tại Đồng Nai: Lực lượng chức năng đã tóm gọn nghi phạm",
@@ -31,7 +122,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17770"
     },
     "hh_hongbien_ez_17774": {
       "id": "hh_hongbien_ez_17774",
@@ -48,7 +140,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17774"
     },
     "hh_hongbien_ez_17775": {
       "id": "hh_hongbien_ez_17775",
@@ -65,7 +158,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17775"
     },
     "hh_hongbien_ez_17776": {
       "id": "hh_hongbien_ez_17776",
@@ -94,7 +188,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17776"
     },
     "hh_hongbien_ez_17780": {
       "id": "hh_hongbien_ez_17780",
@@ -111,7 +206,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "04/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17780"
     },
     "hh_hongbien_ez_17715": {
       "id": "hh_hongbien_ez_17715",
@@ -128,7 +224,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17715"
     },
     "hh_hongbien_ez_17716": {
       "id": "hh_hongbien_ez_17716",
@@ -157,7 +254,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17716"
     },
     "hh_hongbien_ez_17721": {
       "id": "hh_hongbien_ez_17721",
@@ -173,7 +271,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17721"
     },
     "hh_hongbien_ez_17722": {
       "id": "hh_hongbien_ez_17722",
@@ -189,7 +288,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17722"
     },
     "hh_hongbien_ez_17724": {
       "id": "hh_hongbien_ez_17724",
@@ -206,7 +306,8 @@ window.HONGHOT_CONFIG = {
         }
       ],
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17724"
     },
     "hh_hongbien_ez_17696": {
       "id": "hh_hongbien_ez_17696",
@@ -215,7 +316,8 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17696.mp4",
       "posterUrl": "media/hh_hongbien_ez_17696_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17696"
     },
     "hh_hongbien_ez_17697": {
       "id": "hh_hongbien_ez_17697",
@@ -224,7 +326,8 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17697.mp4",
       "posterUrl": "media/hh_hongbien_ez_17697_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17697"
     },
     "hh_hongbien_ez_17700": {
       "id": "hh_hongbien_ez_17700",
@@ -233,7 +336,12 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17700.mp4",
       "posterUrl": "media/hh_hongbien_ez_17700_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17700",
+      "posted_fb": true,
+      "fb_page_id": "1424353550769478",
+      "fb_page_name": "Thỏ cột sống",
+      "fb_post_url": "https://www.facebook.com/1424353550769478_122099015385572797"
     },
     "hh_hongbien_ez_17701": {
       "id": "hh_hongbien_ez_17701",
@@ -242,7 +350,12 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17701.mp4",
       "posterUrl": "media/hh_hongbien_ez_17701_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17701",
+      "posted_fb": true,
+      "fb_page_id": "1502054632991999",
+      "fb_page_name": "Thỏ G",
+      "fb_post_url": "https://www.facebook.com/1502054632991999_122099359167571930"
     },
     "hh_hongbien_ez_17707": {
       "id": "hh_hongbien_ez_17707",
@@ -251,7 +364,12 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17707.mp4",
       "posterUrl": "media/hh_hongbien_ez_17707_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17707",
+      "posted_fb": true,
+      "fb_page_id": "1424353550769478",
+      "fb_page_name": "Thỏ cột sống",
+      "fb_post_url": "https://www.facebook.com/1424353550769478_122098907295572797"
     },
     "hh_hongbien_ez_17711": {
       "id": "hh_hongbien_ez_17711",
@@ -260,7 +378,12 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17711.mp4",
       "posterUrl": "media/hh_hongbien_ez_17711_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17711",
+      "posted_fb": true,
+      "fb_page_id": "1502054632991999",
+      "fb_page_name": "Thỏ G",
+      "fb_post_url": "https://www.facebook.com/1502054632991999_122099255469571930"
     },
     "hh_hongbien_ez_17712": {
       "id": "hh_hongbien_ez_17712",
@@ -269,7 +392,12 @@ window.HONGHOT_CONFIG = {
       "videoUrl": "media/hh_hongbien_ez_17712.mp4",
       "posterUrl": "media/hh_hongbien_ez_17712_poster.jpg",
       "date": "01/12/2026",
-      "category": "Đời sống"
+      "category": "Đời sống",
+      "source": "https://t.me/hongbien_ez/17712",
+      "posted_fb": true,
+      "fb_page_id": "1364276813441967",
+      "fb_page_name": "Thỏ AI News",
+      "fb_post_url": "https://www.facebook.com/1364276813441967_122125190895502018"
     }
   }
 };
